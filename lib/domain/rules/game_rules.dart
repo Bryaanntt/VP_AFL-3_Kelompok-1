@@ -1,3 +1,9 @@
+/// Every game rule number lives here and nowhere else (NFR-ARS-10), so
+/// changing one rule means changing one line.
+///
+/// This version holds the rules of Module A (Pets & Time). Module B and C
+/// add their own numbers (prices, inventory capacity, expeditions,
+/// achievement rewards) to this same class.
 class GameRules {
   const GameRules._();
 
@@ -10,7 +16,7 @@ class GameRules {
   static const int initialHappiness = 80;
   static const int initialEnergy = 80;
 
-  // Status thresholds
+  // Status thresholds (checked top to bottom: sakit, lapar, lelah)
   static const int sickHungerMin = 80;
   static const int sickHappinessMax = 10;
   static const int hungryHungerMin = 50;
@@ -20,4 +26,63 @@ class GameRules {
   static const int teenAgeMin = 24;
   static const int adultAgeMin = 72;
   static const int adultCarePointsMin = 30;
+
+  // Time
+  static const int initialHour = 0;
+  static const int hoursPerDay = 24;
+  static const int sleepHours = 3;
+
+  // Hourly stat changes (FR-WKT-03). Magnitudes are positive, the use-case
+  // decides the direction.
+  // At home. TW-01 (Greedy cat): Hunger +12 per hour, the SRS base value is 10.
+  static const int homeHungerGain = 12;
+  static const int homeHappinessLoss = 5;
+  static const int homeEnergyLoss = 5;
+  // Sleeping (Happiness unchanged)
+  static const int sleepEnergyGain = 20;
+  static const int sleepHungerGain = 5;
+  // On expedition (only Hunger changes)
+  static const int expeditionHungerGain = 5;
+
+  // TW-12 (Bored): a pet that has not played for [boredAfterHours] hours
+  // loses [boredHappinessLoss] extra Happiness every hour.
+  static const int boredAfterHours = 12;
+  static const int boredHappinessLoss = 10;
+
+  // Daily allowance (FR-WKT-04), paid when the clock reaches a multiple of
+  // [hoursPerDay].
+  static const int allowanceCoins = 20;
+
+  // Care points gained per successful Play or Feed
+  static const int carePointsPerAction = 1;
+
+  // Play (FR-PET-03)
+  static const int playHappinessGain = 15;
+  static const int playHappinessGainWithBall = 25;
+  static const int playEnergyCost = 10;
+  static const int playHungerGain = 5;
+  static const int playMinEnergy = 15; // rejected when Energy is below this
+  static const int playCoinsBayi = 3;
+  static const int playCoinsRemaja = 5;
+  static const int playCoinsDewasa = 8;
+
+  // Sleep (FR-PET-04): rejected when Energy is at or above this
+  static const int sleepRejectEnergyMin = 90;
+
+  // Feed (FR-PET-05, FR-PET-06)
+  static const int minHungerToEat = 10; // food rejected when Hunger is below this
+  static const int biskuitHungerReduction = 15;
+  static const int ikanBakarHungerReduction = 35;
+  static const int obatHungerReduction = 30;
+  static const int obatHappinessGain = 30;
+  static const int vitaminEnergyGain = 40;
+
+  // Adoption and naming (FR-PET-01, FR-PET-07, UI-01)
+  static const int adoptCost = 150;
+  static const int maxPets = 3;
+  static const int petNameMinLength = 1;
+  static const int petNameMaxLength = 12;
+
+  // Running away (FR-PET-09)
+  static const int runAwaySickHours = 24;
 }
