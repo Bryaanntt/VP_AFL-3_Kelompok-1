@@ -1,6 +1,6 @@
 class Destination {
   final String id;
-  final String destinationname;
+  final String destinationName;
   final int hours;
   final int minEnergy;
   final int energyCost;
@@ -10,7 +10,7 @@ class Destination {
 
   const Destination({
     required this.id,
-    required this.destinationname,
+    required this.destinationName,
     required this.hours,
     required this.minEnergy,
     required this.energyCost,
@@ -19,10 +19,11 @@ class Destination {
     required this.coinMax,
   });
 
+  /// Dari Map mentah milik ExpeditionService (SVC-02).
   factory Destination.fromMap(Map<String, dynamic> map) {
     return Destination(
       id: map['id'] as String,
-      destinationname: map['name'] as String,
+      destinationName: map['name'] as String,
       hours: map['hours'] as int,
       minEnergy: map['minEnergy'] as int,
       energyCost: map['energyCost'] as int,
@@ -34,7 +35,7 @@ class Destination {
 
   Destination copyWith({
     String? id,
-    String? destinationname,
+    String? destinationName,
     int? hours,
     int? minEnergy,
     int? energyCost,
@@ -44,7 +45,7 @@ class Destination {
   }) {
     return Destination(
       id: id ?? this.id,
-      destinationname: destinationname ?? this.destinationname,
+      destinationName: destinationName ?? this.destinationName,
       hours: hours ?? this.hours,
       minEnergy: minEnergy ?? this.minEnergy,
       energyCost: energyCost ?? this.energyCost,

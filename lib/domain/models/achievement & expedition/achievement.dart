@@ -1,6 +1,6 @@
 class Achievement {
   final String id;
-  final String achivementname;
+  final String achievementName;
   final String description;
   final int rewardCoins;
   final bool isUnlocked;
@@ -8,7 +8,7 @@ class Achievement {
 
   const Achievement({
     required this.id,
-    required this.achivementname,
+    required this.achievementName,
     required this.description,
     required this.rewardCoins,
     this.isUnlocked = false,
@@ -17,7 +17,7 @@ class Achievement {
 
   Achievement copyWith({
     String? id,
-    String? achivementname,
+    String? achievementName,
     String? description,
     int? rewardCoins,
     bool? isUnlocked,
@@ -25,7 +25,7 @@ class Achievement {
   }) {
     return Achievement(
       id: id ?? this.id,
-      achivementname: achivementname ?? this.achivementname,
+      achievementName: achievementName ?? this.achievementName,
       description: description ?? this.description,
       rewardCoins: rewardCoins ?? this.rewardCoins,
       isUnlocked: isUnlocked ?? this.isUnlocked,
@@ -36,7 +36,7 @@ class Achievement {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'name': achivementname,
+      'name': achievementName,
       'description': description,
       'rewardCoins': rewardCoins,
       'isUnlocked': isUnlocked,
@@ -47,7 +47,7 @@ class Achievement {
   factory Achievement.fromJson(Map<String, dynamic> json) {
     return Achievement(
       id: json['id'] as String,
-      achivementname: json['name'] as String,
+      achievementName: json['name'] as String,
       description: json['description'] as String,
       rewardCoins: json['rewardCoins'] as int,
       isUnlocked: json['isUnlocked'] as bool? ?? false,
