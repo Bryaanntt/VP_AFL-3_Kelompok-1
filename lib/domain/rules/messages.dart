@@ -1,0 +1,46 @@
+/// transaction descriptions are stored in the wallet history.
+class Messages {
+  const Messages._();
+
+  // Shared
+  static const String notEnoughCoins = 'Koin tidak cukup';
+  static const String onExpedition = 'Sedang berekspedisi';
+
+  // Module A: pets and time
+  static const String petSick = 'Sedang sakit';
+  static const String tooTired = 'Terlalu lelah';
+  static const String notSleepy = 'Belum mengantuk';
+  static const String outOfStock = 'Barang habis';
+  static const String sickGiveMedicine = 'Sedang sakit, beri Obat dulu';
+  static const String notSick = 'Tidak sedang sakit';
+  static const String stillFull = 'Masih kenyang';
+  static const String vitaminAlreadyTaken = 'Sudah minum vitamin hari ini';
+  static const String maxPets = 'Maksimal 3 peliharaan';
+  static const String needTeenPet = 'Butuh peliharaan Remaja';
+  static const String allowance = 'Uang saku';
+  static const String play = 'Main';
+  static String adopt(String petName) => 'Adopsi $petName';
+  static String petRanAway(String petName) =>
+      '$petName kabur karena tidak dirawat';
+
+  // Module B: shop and wallet
+  static const String shopUnavailable = 'Toko tidak bisa dibuka, coba lagi';
+  static const String shopBusy = 'Toko sedang sibuk, coba lagi';
+  static const String ballMax = 'Bola maksimal 1';
+  static const String bagFull = 'Tas penuh';
+  static String buy(String itemName, int quantity) =>
+      'Beli $itemName ×$quantity';
+  static String sell(String itemName) => 'Jual $itemName';
+
+  // Module C: expeditions and achievements
+  static const String needTeenStage = 'Butuh tahap Remaja';
+  static const String needAdultStage = 'Butuh tahap Dewasa';
+  static const String mustBeHealthy = 'Peliharaan harus sehat dulu';
+  static const String notEnoughEnergy = 'Energi kurang';
+  static const String claimFailed = 'Gagal mengambil hadiah, coba lagi';
+  static const String rewardBagFull = 'Hadiah (tas penuh)';
+  static String expeditionReward(String destinationName) =>
+      'Hadiah ekspedisi $destinationName';
+  static String achievementReward(String achievementName) =>
+      'Pencapaian: $achievementName';
+}
