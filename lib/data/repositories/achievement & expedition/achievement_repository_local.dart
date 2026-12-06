@@ -57,7 +57,6 @@ class AchievementRepositoryImpl extends AchievementRepository {
 
   // All reward numbers come from GameRules (NFR-ARS-10).
   // Ids, names and descriptions stay in Indonesian: they are in-app text
-  // and are referenced by the test cases (TC-03, TC-21, ...).
   static List<Achievement> _defaultAchievements() {
     return const [
       Achievement(
