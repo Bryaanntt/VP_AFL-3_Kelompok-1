@@ -86,6 +86,21 @@ class GameRules {
   // Running away (FR-PET-09)
   static const int runAwaySickHours = 24;
 
+  // Full bag on claim: the reward item becomes coins worth this percent
+  // of its price (FR-EKS-05)
+  static const int fullBagRewardPercent = 50;
+  // Module B: Shop and wallet
+  static const int startingCoins = 100;
+  static const int startingBiskuit = 2;
+  static const int walletHistoryLimit = 20;
+  static const int inventoryCapacity = 10;
+  static const int maxBolaOwned = 1;
+  static const int maxBuyQuantity = 99;
+  static const String biskuitItemId = 'biskuit';
+  static const String bolaItemId = 'bola';
+  static const int sellRefundPercent = 50;
+
+  // Module C: Shop and wallet
   // Coin reward for each achievement (SRS 3.5)
   static const int rewardFirstFriend = 10;
   static const int rewardVet = 15; 
@@ -98,8 +113,4 @@ class GameRules {
   static const int explorerClaimTarget = 3;
   static const int bigFamilyPetTarget = 3;
   static const int tycoonBalanceTarget = 300;
-
-  // Full bag on claim: the reward item becomes coins worth this percent
-  // of its price (FR-EKS-05)
-  static const int fullBagRewardPercent = 50;
 }
