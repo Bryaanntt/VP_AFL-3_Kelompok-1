@@ -55,3 +55,14 @@ class Achievement {
     );
   }
 }
+
+class AchievementIds {
+  const AchievementIds._();
+
+  static const String firstFriend = 'sahabat_pertama';
+  static const String vet = 'dokter_hewan';
+  static const String explorer = 'penjelajah';
+  static const String bigFamily = 'keluarga_besar';
+  static const String grownUp = 'tumbuh_dewasa';
+  static const String tycoon = 'juragan';
+}
