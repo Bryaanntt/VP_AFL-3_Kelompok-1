@@ -99,6 +99,13 @@ class GameRules {
   static const String biskuitItemId = 'biskuit';
   static const String bolaItemId = 'bola';
   static const int sellRefundPercent = 50;
+  static const Map<String, int> itemPrices = {
+    'biskuit': 10,
+    'ikan': 25,
+    'obat': 40,
+    'vitamin': 35,
+    'bola': 30,
+  };
 
   // Module C: Shop and wallet
   // Coin reward for each achievement (SRS 3.5)
@@ -113,4 +120,5 @@ class GameRules {
   static const int explorerClaimTarget = 3;
   static const int bigFamilyPetTarget = 3;
   static const int tycoonBalanceTarget = 300;
+  
 }
