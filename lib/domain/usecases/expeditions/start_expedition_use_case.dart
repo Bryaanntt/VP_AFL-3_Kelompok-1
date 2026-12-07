@@ -9,7 +9,7 @@ import '../../results/action_result.dart';
 import '../../rules/messages.dart';
 
 /// Sends a pet on an expedition (FR-EKS-02, FR-EKS-03).
-///
+
 /// It never contacts the server: [Destination] was already loaded by the
 /// Expeditions screen (FR-EKS-01).
 class StartExpeditionUseCase {
@@ -51,7 +51,7 @@ class StartExpeditionUseCase {
       );
     }
 
-    // (3) Only Sakit and Lapar block departure. Lelah is decided by (4).
+    // (3) Only Sakit and Lapar block departure.
     if (pet.status == PetStatus.sakit || pet.status == PetStatus.lapar) {
       return const ActionRejected(Messages.mustBeHealthy);
     }

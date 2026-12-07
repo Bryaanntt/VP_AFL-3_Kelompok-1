@@ -64,8 +64,7 @@ class ExpeditionRepositoryImpl extends ExpeditionRepository {
 
   @override
   Future<List<String>> completeFinishedExpeditions(int currentHour) async {
-    // FR-EKS-04: jam == endHour masih dihitung jam ekspedisi (Modul A sudah
-    // menambah Hunger +5 lebih dulu), baru setelah itu hewan pulang.
+    // FR-EKS-04: jam == endHour masih dihitung jam ekspedisi (Modul A sudah menambah Hunger +5 lebih dulu), baru setelah itu hewan pulang.
     final finished =
         _runningExpeditions.where((e) => currentHour >= e.endHour).toList();
 

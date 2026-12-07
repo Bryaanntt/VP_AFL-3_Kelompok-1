@@ -107,7 +107,7 @@ class GameRules {
     'bola': 30,
   };
 
-  // Module C: Shop and wallet
+  // Module C: Expeditions and achievements
   // Coin reward for each achievement (SRS 3.5)
   static const int rewardFirstFriend = 10;
   static const int rewardVet = 15; 

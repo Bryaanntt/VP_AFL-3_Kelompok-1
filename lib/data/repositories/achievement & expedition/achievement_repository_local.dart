@@ -60,37 +60,37 @@ class AchievementRepositoryImpl extends AchievementRepository {
   static List<Achievement> _defaultAchievements() {
     return const [
       Achievement(
-        id: 'sahabat_pertama',
+        id: AchievementIds.firstFriend,
         achievementName: 'Sahabat Pertama',
         description: 'Berhasil memberi makan peliharaan untuk pertama kali',
         rewardCoins: GameRules.rewardFirstFriend,
       ),
       Achievement(
-        id: 'dokter_hewan',
+        id: AchievementIds.vet,
         achievementName: 'Dokter Hewan',
         description: 'Memberi Obat ke peliharaan Sakit hingga tidak lagi Sakit',
         rewardCoins: GameRules.rewardVet,
       ),
       Achievement(
-        id: 'penjelajah',
+        id: AchievementIds.explorer,
         achievementName: 'Penjelajah',
         description: 'Berhasil mengklaim total 3 hadiah ekspedisi',
         rewardCoins: GameRules.rewardExplorer,
       ),
       Achievement(
-        id: 'keluarga_besar',
+        id: AchievementIds.bigFamily,
         achievementName: 'Keluarga Besar',
         description: 'Memiliki 3 peliharaan sekaligus',
         rewardCoins: GameRules.rewardBigFamily,
       ),
       Achievement(
-        id: 'tumbuh_dewasa',
+        id: AchievementIds.grownUp,
         achievementName: 'Tumbuh Dewasa',
         description: 'Peliharaan mencapai tahap Dewasa untuk pertama kali',
         rewardCoins: GameRules.rewardGrownUp,
       ),
       Achievement(
-        id: 'juragan',
+        id: AchievementIds.tycoon,
         achievementName: 'Juragan',
         description: 'Memiliki saldo koin minimal 300',
         rewardCoins: GameRules.rewardTycoon,
