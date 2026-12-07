@@ -13,6 +13,7 @@ import '../../../domain/usecases/pets/advance_time_use_case.dart';
 import '../../../domain/usecases/pets/feed_pet_use_case.dart';
 import '../../../domain/usecases/pets/play_pet_use_case.dart';
 import '../../../domain/usecases/pets/sleep_pet_use_case.dart';
+import '../../../domain/usecases/pets/adopt_pet_use_case.dart';
 
 /// One row of the Feed dialog: an inventory item the pet can eat.
 class FeedChoice {
@@ -28,7 +29,6 @@ class FeedChoice {
 }
 
 /// Screen state of the Pets tab. The View knows only this class (NFR-ARS-02).
-/// Adopt is added here once its use-case exists.
 class PetViewModel extends ChangeNotifier {
     PetViewModel({
     required this._petRepository,
@@ -39,6 +39,7 @@ class PetViewModel extends ChangeNotifier {
     required this._sleepPet,
     required this._playPet,
     required this._feedPet,
+    required this._adoptPet,
   }) {
     // Repositories own the data (NFR-ARS-07). When it changes, the screen
     // rebuilds automatically.
@@ -56,7 +57,7 @@ class PetViewModel extends ChangeNotifier {
   final SleepPetUseCase _sleepPet;
   final PlayPetUseCase _playPet;
   final FeedPetUseCase _feedPet;
-
+  final AdoptPetUseCase _adoptPet;
   String? _selectedPetId;
   String? _snackBarMessage;
   bool _isBusy = false;
@@ -109,6 +110,7 @@ class PetViewModel extends ChangeNotifier {
 
   /// Skip 1 hour (FR-WKT-01).
   Future<void> skipHour() => _run(() async {
+        if (_petRepository.pets.isEmpty) return;
         final result = await _advanceTime();
         _showRunaways(result.runawayPetNames);
       });
@@ -136,6 +138,20 @@ class PetViewModel extends ChangeNotifier {
         _showRejection(await _feedPet(petId: pet.id, itemId: itemId));
       });
 
+  /// Adopt a pet named [name]. Used for the first pet (UI-01), free
+  /// adoption after all pets ran away (FR-PET-08) and normal adoption
+  /// (FR-PET-07). Returns true when the pet was added, so the View can close
+  /// its dialog or leave the name screen.
+  Future<bool> adopt(String name) async {
+    var adopted = false;
+    await _run(() async {
+      final result = await _adoptPet(name);
+      _showRejection(result);
+      adopted = result.isSuccess;
+    });
+    return adopted;
+  }
+
   /// Called by the View after it showed the SnackBar.
   void clearSnackBarMessage() {
     _snackBarMessage = null;
@@ -143,8 +159,8 @@ class PetViewModel extends ChangeNotifier {
 
   /// Shared guard for every action: ignores a second tap while busy
   /// (NFR-UX-01) and always releases the busy flag.
-  Future<void> _run(Future<void> Function() action) async {
-    if (_isBusy || _petRepository.pets.isEmpty) return;
+    Future<void> _run(Future<void> Function() action) async {
+    if (_isBusy) return;
     _isBusy = true;
     notifyListeners();
     try {

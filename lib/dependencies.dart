@@ -17,6 +17,7 @@ import 'domain/usecases/pets/advance_time_use_case.dart';
 import 'domain/usecases/pets/sleep_pet_use_case.dart';
 import 'domain/usecases/pets/feed_pet_use_case.dart';
 import 'domain/usecases/pets/play_pet_use_case.dart';
+import 'domain/usecases/pets/adopt_pet_use_case.dart';
 import 'ui/viewmodel/pets & time/pet_view_model.dart';
 
 /// The objects the app needs, typed as abstract repositories so nothing
@@ -104,6 +105,12 @@ Future<Dependencies> buildDependencies() async {
     gameClockRepository: gameClockRepository,
     achievementTracker: achievementTracker,
   );
+  final adoptPet = AdoptPetUseCase(
+    pets: petRepository,
+    wallet: walletRepository,
+    clock: gameClockRepository,
+    tracker: achievementTracker,
+  );
     final petViewModel = PetViewModel(
     petRepository: petRepository,
     gameClockRepository: gameClockRepository,
@@ -113,6 +120,7 @@ Future<Dependencies> buildDependencies() async {
     sleepPet: sleepPet,
     playPet: playPet,
     feedPet: feedPet,
+    adoptPet: adoptPet,
   );
 
   return Dependencies(
