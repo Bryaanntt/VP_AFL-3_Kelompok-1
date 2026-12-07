@@ -23,11 +23,10 @@ class AdvanceTimeResult {
 /// wallet and the modules of B and C, and are added when those contracts
 /// exist. This is a use-case because it needs two repositories (NFR-ARS-05).
 class AdvanceTimeUseCase {
-  AdvanceTimeUseCase({
-    required PetRepository petRepository,
-    required GameClockRepository gameClockRepository,
-  })  : _petRepository = petRepository,
-        _gameClockRepository = gameClockRepository;
+    AdvanceTimeUseCase({
+    required this._petRepository,
+    required this._gameClockRepository,
+  });
 
   final PetRepository _petRepository;
   final GameClockRepository _gameClockRepository;
