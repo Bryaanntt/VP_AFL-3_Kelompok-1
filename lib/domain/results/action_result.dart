@@ -6,6 +6,13 @@
 /// (NFR-ARS-09).
 sealed class ActionResult {
   const ActionResult();
+
+  factory ActionResult.success() = ActionSuccess;
+  factory ActionResult.rejected(String message) = ActionRejected;
+
+  bool get isSuccess => this is ActionSuccess;
+  String get message =>
+      this is ActionRejected ? (this as ActionRejected).message : '';
 }
 
 class ActionSuccess extends ActionResult {
@@ -16,5 +23,6 @@ class ActionRejected extends ActionResult {
   const ActionRejected(this.message);
 
   /// The exact Indonesian text for the SnackBar, taken from [Messages].
+  @override
   final String message;
 }

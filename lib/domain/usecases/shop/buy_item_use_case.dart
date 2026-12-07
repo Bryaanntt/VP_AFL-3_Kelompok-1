@@ -40,12 +40,10 @@ class BuyItemUseCase {
     if (_inventory.totalCount + quantity > GameRules.inventoryCapacity) {
       return ActionResult.rejected(Messages.bagFull);
     }
-    // (4) Server. Gagal: koin, inventori, riwayat tidak berubah.
-    try {
-      await _shop.purchase(item.id, quantity);
-    } catch (_) {
-      return ActionResult.rejected(Messages.shopBusy);
-    }
+    // (4) Server. Jika gagal, exception dilempar ke ViewModel (NFR-ARS-09);
+    // koin, inventori, dan riwayat tidak berubah.
+    await _shop.purchase(item.id, quantity);
+
     // (5) Sukses: satu transaksi, lalu barang masuk inventori.
     final paid = await _wallet.record(
       hour: _clock.hour,
