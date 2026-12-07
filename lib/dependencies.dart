@@ -21,7 +21,7 @@ class Dependencies {
 /// The single place where everything is assembled (NFR-ARS-04). Each
 /// repository is created exactly once and shared by the whole app.
 Future<Dependencies> buildDependencies() async {
-  final storage = StorageService();
+  final storage = await StorageService.init();
 
   final petRepository = PetRepositoryImpl(storage);
   final gameClockRepository = GameClockRepositoryImpl(storage);
