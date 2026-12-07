@@ -86,6 +86,9 @@ class GameRules {
   // Running away (FR-PET-09)
   static const int runAwaySickHours = 24;
 
+  // Full bag on claim: the reward item becomes coins worth this percent
+  // of its price (FR-EKS-05)
+  static const int fullBagRewardPercent = 50;
   // Module B: Shop and wallet
   static const int startingCoins = 100;
   static const int startingBiskuit = 2;
@@ -96,4 +99,26 @@ class GameRules {
   static const String biskuitItemId = 'biskuit';
   static const String bolaItemId = 'bola';
   static const int sellRefundPercent = 50;
+  static const Map<String, int> itemPrices = {
+    'biskuit': 10,
+    'ikan': 25,
+    'obat': 40,
+    'vitamin': 35,
+    'bola': 30,
+  };
+
+  // Module C: Expeditions and achievements
+  // Coin reward for each achievement (SRS 3.5)
+  static const int rewardFirstFriend = 10;
+  static const int rewardVet = 15; 
+  static const int rewardExplorer = 30; 
+  static const int rewardBigFamily = 50;
+  static const int rewardGrownUp = 40; 
+  static const int rewardTycoon = 20; 
+
+  // Unlock conditions (used by AchievementTracker)
+  static const int explorerClaimTarget = 3;
+  static const int bigFamilyPetTarget = 3;
+  static const int tycoonBalanceTarget = 300;
+  
 }

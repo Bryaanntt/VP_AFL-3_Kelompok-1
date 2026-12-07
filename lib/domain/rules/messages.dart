@@ -33,6 +33,9 @@ class Messages {
   static String sell(String itemName) => 'Jual $itemName';
 
   // Module C: expeditions and achievements
+  static const String expeditionUnavailable =
+      'Ekspedisi tidak bisa dibuka, coba lagi';
+  static const String noPetSelected = 'Pilih peliharaan dulu';
   static const String needTeenStage = 'Butuh tahap Remaja';
   static const String needAdultStage = 'Butuh tahap Dewasa';
   static const String mustBeHealthy = 'Peliharaan harus sehat dulu';
