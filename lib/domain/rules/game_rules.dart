@@ -77,6 +77,32 @@ class GameRules {
   static const int obatHappinessGain = 30;
   static const int vitaminEnergyGain = 40;
 
+    // Item ids (same ids as ShopService). Feed needs them to apply effects.
+  static const String ikanItemId = 'ikan';
+  static const String obatItemId = 'obat';
+  static const String vitaminItemId = 'vitamin';
+
+  // Food is rejected with "Masih kenyang" when Hunger is low (FR-PET-05).
+  static const Set<String> foodItemIds = {biskuitItemId, ikanItemId};
+
+  // Items that can be given through Feed. Bola is a toy, not feedable.
+  static const Set<String> feedableItemIds = {
+    biskuitItemId,
+    ikanItemId,
+    obatItemId,
+    vitaminItemId,
+  };
+
+  // Display names for the Feed choices. The shop catalog is only loaded when
+  // the Shop tab opens, so the Pets tab cannot depend on it.
+  static const Map<String, String> itemNames = {
+    biskuitItemId: 'Biskuit',
+    ikanItemId: 'Ikan Bakar',
+    obatItemId: 'Obat',
+    vitaminItemId: 'Vitamin',
+    bolaItemId: 'Bola',
+  };
+  
   // Adoption and naming (FR-PET-01, FR-PET-07, UI-01)
   static const int adoptCost = 150;
   static const int maxPets = 3;
