@@ -15,6 +15,8 @@ import 'data/services/storage_service.dart';
 import 'domain/usecases/expeditions/achievement_tracker.dart';
 import 'domain/usecases/pets/advance_time_use_case.dart';
 import 'domain/usecases/pets/sleep_pet_use_case.dart';
+import 'domain/usecases/pets/feed_pet_use_case.dart';
+import 'domain/usecases/pets/play_pet_use_case.dart';
 import 'ui/viewmodel/pets & time/pet_view_model.dart';
 
 /// The objects the app needs, typed as abstract repositories so nothing
@@ -87,12 +89,30 @@ Future<Dependencies> buildDependencies() async {
     expeditionRepository: expeditionRepository,
     advanceTime: advanceTime,
   );
-  final petViewModel = PetViewModel(
+    final playPet = PlayPetUseCase(
+    petRepository: petRepository,
+    expeditionRepository: expeditionRepository,
+    inventoryRepository: inventoryRepository,
+    walletRepository: walletRepository,
+    gameClockRepository: gameClockRepository,
+    achievementTracker: achievementTracker,
+  );
+  final feedPet = FeedPetUseCase(
+    petRepository: petRepository,
+    expeditionRepository: expeditionRepository,
+    inventoryRepository: inventoryRepository,
+    gameClockRepository: gameClockRepository,
+    achievementTracker: achievementTracker,
+  );
+    final petViewModel = PetViewModel(
     petRepository: petRepository,
     gameClockRepository: gameClockRepository,
     expeditionRepository: expeditionRepository,
+    inventoryRepository: inventoryRepository,
     advanceTime: advanceTime,
     sleepPet: sleepPet,
+    playPet: playPet,
+    feedPet: feedPet,
   );
 
   return Dependencies(

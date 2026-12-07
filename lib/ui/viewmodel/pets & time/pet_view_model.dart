@@ -3,38 +3,59 @@ import 'package:flutter/foundation.dart';
 import '../../../data/repositories/achievement & expedition/expedition_repository.dart';
 import '../../../data/repositories/pets & time/game_clock_repository.dart';
 import '../../../data/repositories/pets & time/pet_repository.dart';
+import '../../../data/repositories/shop & wallet/inventory_repository.dart';
 import '../../../domain/models/achievement & expedition/expedition.dart';
 import '../../../domain/models/pet.dart';
+import '../../../domain/results/action_result.dart';
+import '../../../domain/rules/game_rules.dart';
 import '../../../domain/rules/messages.dart';
 import '../../../domain/usecases/pets/advance_time_use_case.dart';
+import '../../../domain/usecases/pets/feed_pet_use_case.dart';
+import '../../../domain/usecases/pets/play_pet_use_case.dart';
 import '../../../domain/usecases/pets/sleep_pet_use_case.dart';
 
+/// One row of the Feed dialog: an inventory item the pet can eat.
+class FeedChoice {
+  const FeedChoice({
+    required this.itemId,
+    required this.name,
+    required this.quantity,
+  });
+
+  final String itemId;
+  final String name;
+  final int quantity;
+}
+
 /// Screen state of the Pets tab. The View knows only this class (NFR-ARS-02).
-/// Play, Feed and Adopt are added here once their use-cases exist.
+/// Adopt is added here once its use-case exists.
 class PetViewModel extends ChangeNotifier {
-  PetViewModel({
-    required PetRepository petRepository,
-    required GameClockRepository gameClockRepository,
-    required ExpeditionRepository expeditionRepository,
-    required AdvanceTimeUseCase advanceTime,
-    required SleepPetUseCase sleepPet,
-  })  : _petRepository = petRepository,
-        _gameClockRepository = gameClockRepository,
-        _expeditionRepository = expeditionRepository,
-        _advanceTime = advanceTime,
-        _sleepPet = sleepPet {
+    PetViewModel({
+    required this._petRepository,
+    required this._gameClockRepository,
+    required this._expeditionRepository,
+    required this._inventoryRepository,
+    required this._advanceTime,
+    required this._sleepPet,
+    required this._playPet,
+    required this._feedPet,
+  }) {
     // Repositories own the data (NFR-ARS-07). When it changes, the screen
     // rebuilds automatically.
     _petRepository.addListener(notifyListeners);
     _gameClockRepository.addListener(notifyListeners);
     _expeditionRepository.addListener(notifyListeners);
+    _inventoryRepository.addListener(notifyListeners);
   }
 
   final PetRepository _petRepository;
   final GameClockRepository _gameClockRepository;
   final ExpeditionRepository _expeditionRepository;
+  final InventoryRepository _inventoryRepository;
   final AdvanceTimeUseCase _advanceTime;
   final SleepPetUseCase _sleepPet;
+  final PlayPetUseCase _playPet;
+  final FeedPetUseCase _feedPet;
 
   String? _selectedPetId;
   String? _snackBarMessage;
@@ -59,6 +80,18 @@ class PetViewModel extends ChangeNotifier {
     if (pets.isEmpty) return null;
     return _petRepository.petById(_selectedPetId ?? '') ?? pets.first;
   }
+
+  /// Items the player can give with Feed, taken from the inventory (UI-02).
+  List<FeedChoice> get feedChoices => [
+        for (final entry in _inventoryRepository.entries)
+          if (GameRules.feedableItemIds.contains(entry.itemId) &&
+              entry.quantity > 0)
+            FeedChoice(
+              itemId: entry.itemId,
+              name: GameRules.itemNames[entry.itemId] ?? entry.itemId,
+              quantity: entry.quantity,
+            ),
+      ];
 
   /// The running expedition of [petId], or null if the pet is at home.
   /// The View shows "On expedition until Hour n" from [Expedition.endHour].
@@ -85,11 +118,22 @@ class PetViewModel extends ChangeNotifier {
         final pet = selectedPet;
         if (pet == null) return;
         final result = await _sleepPet(pet.id);
-        if (!result.action.isSuccess) {
-          _snackBarMessage = result.action.message;
-        } else {
-          _showRunaways(result.runawayPetNames);
-        }
+        _showRejection(result.action);
+        if (result.action.isSuccess) _showRunaways(result.runawayPetNames);
+      });
+
+  /// Play with the selected pet (FR-PET-03).
+  Future<void> play() => _run(() async {
+        final pet = selectedPet;
+        if (pet == null) return;
+        _showRejection(await _playPet(pet.id));
+      });
+
+  /// Give [itemId] from the inventory to the selected pet (FR-PET-05).
+  Future<void> feed(String itemId) => _run(() async {
+        final pet = selectedPet;
+        if (pet == null) return;
+        _showRejection(await _feedPet(petId: pet.id, itemId: itemId));
       });
 
   /// Called by the View after it showed the SnackBar.
@@ -111,6 +155,10 @@ class PetViewModel extends ChangeNotifier {
     }
   }
 
+  void _showRejection(ActionResult result) {
+    if (!result.isSuccess) _snackBarMessage = result.message;
+  }
+
   void _showRunaways(List<String> names) {
     if (names.isEmpty) return;
     _snackBarMessage = names.map(Messages.petRanAway).join('\n');
@@ -121,6 +169,7 @@ class PetViewModel extends ChangeNotifier {
     _petRepository.removeListener(notifyListeners);
     _gameClockRepository.removeListener(notifyListeners);
     _expeditionRepository.removeListener(notifyListeners);
+    _inventoryRepository.removeListener(notifyListeners);
     super.dispose();
   }
 }
