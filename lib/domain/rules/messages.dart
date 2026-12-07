@@ -1,3 +1,4 @@
+import 'game_rules.dart';
 /// transaction descriptions are stored in the wallet history.
 class Messages {
   const Messages._();
@@ -16,6 +17,13 @@ class Messages {
   static const String stillFull = 'Masih kenyang';
   static const String vitaminAlreadyTaken = 'Sudah minum vitamin hari ini';
   static const String maxPets = 'Maksimal 3 peliharaan';
+    // Pet name validation (FR-PET-01, UI-01). The SRS gives no exact text for
+  // these two, so the wording is ours. The numbers come from GameRules
+  // (NFR-ARS-10).
+  static String get petNameLength =>
+      'Nama harus ${GameRules.petNameMinLength}-${GameRules.petNameMaxLength} '
+      'karakter';
+  static const String petNameTaken = 'Nama sudah dipakai';
   static const String needTeenPet = 'Butuh peliharaan Remaja';
   static const String allowance = 'Uang saku';
   static const String play = 'Main';
