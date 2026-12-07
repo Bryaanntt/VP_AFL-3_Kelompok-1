@@ -85,4 +85,15 @@ class GameRules {
 
   // Running away (FR-PET-09)
   static const int runAwaySickHours = 24;
+
+  // Module B: Shop and wallet
+  static const int startingCoins = 100;
+  static const int startingBiskuit = 2;
+  static const int walletHistoryLimit = 20;
+  static const int inventoryCapacity = 10;
+  static const int maxBolaOwned = 1;
+  static const int maxBuyQuantity = 99;
+  static const String biskuitItemId = 'biskuit';
+  static const String bolaItemId = 'bola';
+  static const int sellRefundPercent = 50;
 }
