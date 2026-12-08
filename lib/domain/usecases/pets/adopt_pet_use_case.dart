@@ -54,6 +54,16 @@ class AdoptPetUseCase {
       }
     }
 
+  /// The lowest look that no current pet uses, so up to 3 pets always look
+  /// different from each other.
+  int freeAppearance(List<Pet> current) {
+    final used = current.map((p) => p.appearance).toSet();
+    for (var i = 0; i < GameRules.petAppearanceCount; i++) {
+      if (!used.contains(i)) return i;
+    }
+    return current.length % GameRules.petAppearanceCount;
+  }
+  
     // FR-PET-01: 1-12 characters and unique. Spaces around are ignored and
     // the uniqueness check ignores upper/lower case.
     final name = rawName.trim();
@@ -79,8 +89,13 @@ class AdoptPetUseCase {
       if (!paid.isSuccess) return paid;
     }
 
-    await _pets.addPet(
-      Pet.newborn(id: _newId(), name: name, currentHour: hour),
+      await _pets.addPet(
+      Pet.newborn(
+        id: _newId(),
+        name: name,
+        currentHour: hour,
+        appearance: freeAppearance(current),
+      ),
     );
 
     // Keluarga Besar may unlock when the 3rd pet arrives (FR-PCP-02).
