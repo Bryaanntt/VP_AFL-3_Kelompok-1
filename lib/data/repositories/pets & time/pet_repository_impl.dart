@@ -1,8 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 
-import 	'../../../domain/models/pet.dart';
+import '../../../domain/models/pet.dart';
 import '../../services/storage_service.dart';
 import 'pet_repository.dart';
 
@@ -32,16 +30,15 @@ class PetRepositoryImpl extends ChangeNotifier implements PetRepository {
 
   @override
   Future<void> load() async {
-    final raw = await _storage.getString(_storageKey);
-    if (raw == null) {
+    // The service gives raw Maps. The repository turns them into Pet
+    // objects, so nothing above this layer ever sees a Map.
+    final rawList = _storage.getObjectList(_storageKey);
+    if (rawList == null) {
       // Nothing saved yet: first launch.
       _pets = const [];
       _isNewGame = true;
     } else {
-      final list = jsonDecode(raw) as List<dynamic>;
-      _pets = List.unmodifiable(
-        list.map((e) => _petFromJson(e as Map<String, dynamic>)),
-      );
+      _pets = List.unmodifiable(rawList.map(_petFromMap));
       _isNewGame = false;
     }
     notifyListeners();
@@ -68,16 +65,13 @@ class PetRepositoryImpl extends ChangeNotifier implements PetRepository {
     _pets = List.unmodifiable(next);
     _isNewGame = false;
     notifyListeners();
-    await _storage.setString(
-      _storageKey,
-      jsonEncode(_pets.map(_petToJson).toList()),
-    );
+    await _storage.setObjectList(_storageKey, _pets.map(_petToMap).toList());
   }
 }
 
-// The storage format lives here, not in Pet, so the domain model stays free
-// of persistence details. Every Pet field must be listed (NFR-DAT-01).
-Map<String, dynamic> _petToJson(Pet pet) => {
+// Map <-> Pet conversion lives here, so the domain model stays free of
+// storage details. Every Pet field must be listed (NFR-DAT-01).
+Map<String, dynamic> _petToMap(Pet pet) => {
       'id': pet.id,
       'name': pet.name,
       'hunger': pet.hunger,
@@ -90,15 +84,15 @@ Map<String, dynamic> _petToJson(Pet pet) => {
       'lastVitaminDay': pet.lastVitaminDay,
     };
 
-Pet _petFromJson(Map<String, dynamic> json) => Pet(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      hunger: json['hunger'] as int,
-      happiness: json['happiness'] as int,
-      energy: json['energy'] as int,
-      age: json['age'] as int,
-      carePoints: json['carePoints'] as int,
-      lastPlayedHour: json['lastPlayedHour'] as int,
-      sickHours: json['sickHours'] as int,
-      lastVitaminDay: json['lastVitaminDay'] as int?,
+Pet _petFromMap(Map<String, dynamic> map) => Pet(
+      id: map['id'] as String,
+      name: map['name'] as String,
+      hunger: map['hunger'] as int,
+      happiness: map['happiness'] as int,
+      energy: map['energy'] as int,
+      age: map['age'] as int,
+      carePoints: map['carePoints'] as int,
+      lastPlayedHour: map['lastPlayedHour'] as int,
+      sickHours: map['sickHours'] as int,
+      lastVitaminDay: map['lastVitaminDay'] as int?,
     );
