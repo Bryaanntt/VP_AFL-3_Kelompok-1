@@ -82,6 +82,7 @@ Map<String, dynamic> _petToMap(Pet pet) => {
       'lastPlayedHour': pet.lastPlayedHour,
       'sickHours': pet.sickHours,
       'lastVitaminDay': pet.lastVitaminDay,
+      'appearance': pet.appearance,
     };
 
 Pet _petFromMap(Map<String, dynamic> map) => Pet(
@@ -95,4 +96,5 @@ Pet _petFromMap(Map<String, dynamic> map) => Pet(
       lastPlayedHour: map['lastPlayedHour'] as int,
       sickHours: map['sickHours'] as int,
       lastVitaminDay: map['lastVitaminDay'] as int?,
+      appearance: map['appearance'] as int? ?? 0,
     );
