@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../../../domain/models/achievement & expedition/achievement.dart';
 
 abstract class AchievementRepository extends ChangeNotifier {

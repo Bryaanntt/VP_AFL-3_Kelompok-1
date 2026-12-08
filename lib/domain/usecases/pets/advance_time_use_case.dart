@@ -11,7 +11,6 @@ import '../expedition/achievement_tracker.dart';
 class AdvanceTimeResult {
   const AdvanceTimeResult({this.runawayPetNames = const []});
 
-  
   final List<String> runawayPetNames;
 }
 
@@ -22,11 +21,11 @@ class AdvanceTimeUseCase {
     required WalletRepository walletRepository,
     required ExpeditionRepository expeditionRepository,
     required AchievementTracker achievementTracker,
-  })  : _pets = petRepository,
-        _clock = gameClockRepository,
-        _wallet = walletRepository,
-        _expeditions = expeditionRepository,
-        _tracker = achievementTracker;
+  }) : _pets = petRepository,
+       _clock = gameClockRepository,
+       _wallet = walletRepository,
+       _expeditions = expeditionRepository,
+       _tracker = achievementTracker;
 
   final PetRepository _pets;
   final GameClockRepository _clock;
@@ -108,7 +107,8 @@ class AdvanceTimeUseCase {
 
     // TW-12 (Bored): a pet that has not played for 12 hours loses
     final bored = hour - pet.lastPlayedHour >= GameRules.boredAfterHours;
-    final happinessLoss = GameRules.homeHappinessLoss +
+    final happinessLoss =
+        GameRules.homeHappinessLoss +
         (bored ? GameRules.boredHappinessLoss : 0);
     return pet.copyWith(
       age: pet.age + 1,

@@ -35,9 +35,8 @@ class _ExpeditionScreenState extends State<ExpeditionScreen> {
     final result = await widget.viewModel.depart(destination);
     if (!mounted) return;
     if (result is ActionRejected) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(result.message)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(result.message)));
     }
   }
 
@@ -45,9 +44,8 @@ class _ExpeditionScreenState extends State<ExpeditionScreen> {
     final error = await widget.viewModel.claim(reward);
     if (!mounted) return;
     if (error != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error)));
     }
   }
 
@@ -133,8 +131,9 @@ class _ExpeditionScreenState extends State<ExpeditionScreen> {
                   Text(vm.destinationsError!),
                   const SizedBox(height: 8),
                   ElevatedButton.icon(
-                    onPressed:
-                        vm.isLoadingDestinations ? null : vm.loadDestinations,
+                    onPressed: vm.isLoadingDestinations
+                        ? null
+                        : vm.loadDestinations,
                     icon: const Icon(Icons.refresh),
                     label: const Text('Coba Lagi'),
                   ),
@@ -150,8 +149,9 @@ class _ExpeditionScreenState extends State<ExpeditionScreen> {
                 children: [
                   Expanded(child: Text(vm.destinationsError!)),
                   TextButton(
-                    onPressed:
-                        vm.isLoadingDestinations ? null : vm.loadDestinations,
+                    onPressed: vm.isLoadingDestinations
+                        ? null
+                        : vm.loadDestinations,
                     child: const Text('Coba Lagi'),
                   ),
                 ],
@@ -183,8 +183,9 @@ class _ExpeditionScreenState extends State<ExpeditionScreen> {
                     Align(
                       alignment: Alignment.centerRight,
                       child: ElevatedButton(
-                        onPressed:
-                            vm.selectedPetId == null ? null : () => _onDepart(d),
+                        onPressed: vm.selectedPetId == null
+                            ? null
+                            : () => _onDepart(d),
                         child: const Text('Berangkat'),
                       ),
                     ),
@@ -227,10 +228,7 @@ class _ExpeditionScreenState extends State<ExpeditionScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Hadiah Menunggu',
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
+        Text('Hadiah Menunggu', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
         if (rewards.isEmpty)
           const Text('Belum ada hadiah yang menunggu diklaim.')
@@ -259,4 +257,3 @@ class _ExpeditionScreenState extends State<ExpeditionScreen> {
     );
   }
 }
-

@@ -29,7 +29,7 @@ class GameRules {
   static const int hoursPerDay = 24;
   static const int sleepHours = 3;
 
-  // Hourly stat changes (FR-WKT-03). 
+  // Hourly stat changes (FR-WKT-03).
   // At home. TW-01 (Greedy cat): Hunger +12 per hour, the SRS base value is 10.
   static const int homeHungerGain = 12;
   static const int homeHappinessLoss = 5;
@@ -64,7 +64,8 @@ class GameRules {
   static const int sleepRejectEnergyMin = 90;
 
   // Feed (FR-PET-05, FR-PET-06)
-  static const int minHungerToEat = 10; // food rejected when Hunger is below this
+  static const int minHungerToEat =
+      10; // food rejected when Hunger is below this
   static const int biskuitHungerReduction = 15;
   static const int ikanBakarHungerReduction = 35;
   static const int obatHungerReduction = 30;
@@ -88,7 +89,7 @@ class GameRules {
     vitaminItemId,
   };
 
-  // Display names for the Feed choices. 
+  // Display names for the Feed choices.
   static const Map<String, String> itemNames = {
     biskuitItemId: 'Biskuit',
     ikanItemId: 'Ikan Bakar',

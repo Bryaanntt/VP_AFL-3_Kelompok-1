@@ -1,4 +1,5 @@
 import 'game_rules.dart';
+
 class Messages {
   const Messages._();
 
@@ -15,7 +16,7 @@ class Messages {
   static const String stillFull = 'Masih kenyang';
   static const String vitaminAlreadyTaken = 'Sudah minum vitamin hari ini';
   static const String maxPets = 'Maksimal 3 peliharaan';
-  
+
   static String get petNameLength =>
       'Nama harus ${GameRules.petNameMinLength}-${GameRules.petNameMaxLength} '
       'karakter';

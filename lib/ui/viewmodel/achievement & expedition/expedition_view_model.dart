@@ -20,11 +20,11 @@ class ExpeditionViewModel extends ChangeNotifier {
     required GameClockRepository clock,
     required StartExpeditionUseCase startExpedition,
     required ClaimRewardUseCase claimReward,
-  })  : _expeditions = expeditions,
-        _pets = pets,
-        _clock = clock,
-        _startExpedition = startExpedition,
-        _claimReward = claimReward {
+  }) : _expeditions = expeditions,
+       _pets = pets,
+       _clock = clock,
+       _startExpedition = startExpedition,
+       _claimReward = claimReward {
     _expeditions.addListener(_onDependencyChanged);
     _pets.addListener(_onDependencyChanged);
     _clock.addListener(_onDependencyChanged);

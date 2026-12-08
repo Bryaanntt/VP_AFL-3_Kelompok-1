@@ -20,8 +20,10 @@ class WalletScreen extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text('Saldo: ${viewModel.balance} koin',
-                    style: Theme.of(context).textTheme.headlineSmall),
+                child: Text(
+                  'Saldo: ${viewModel.balance} koin',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
               ),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16),
@@ -44,8 +46,9 @@ class WalletScreen extends StatelessWidget {
                               '$sign${t.amount}',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color:
-                                    t.amount >= 0 ? Colors.green : Colors.red,
+                                color: t.amount >= 0
+                                    ? Colors.green
+                                    : Colors.red,
                               ),
                             ),
                           );

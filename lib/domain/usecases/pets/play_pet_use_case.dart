@@ -19,12 +19,12 @@ class PlayPetUseCase {
     required WalletRepository walletRepository,
     required GameClockRepository gameClockRepository,
     required AchievementTracker achievementTracker,
-  })  : _pets = petRepository,
-        _expeditions = expeditionRepository,
-        _inventory = inventoryRepository,
-        _wallet = walletRepository,
-        _clock = gameClockRepository,
-        _tracker = achievementTracker;
+  }) : _pets = petRepository,
+       _expeditions = expeditionRepository,
+       _inventory = inventoryRepository,
+       _wallet = walletRepository,
+       _clock = gameClockRepository,
+       _tracker = achievementTracker;
 
   final PetRepository _pets;
   final ExpeditionRepository _expeditions;
@@ -54,7 +54,8 @@ class PlayPetUseCase {
     final coins = _coinsFor(pet.stage);
 
     final next = pet.copyWith(
-      happiness: pet.happiness +
+      happiness:
+          pet.happiness +
           (hasBall
               ? GameRules.playHappinessGainWithBall
               : GameRules.playHappinessGain),
@@ -65,19 +66,15 @@ class PlayPetUseCase {
     );
     await _pets.updatePet(next);
 
-    await _wallet.record(
-      hour: hour,
-      amount: coins,
-      description: Messages.play,
-    );
+    await _wallet.record(hour: hour, amount: coins, description: Messages.play);
 
     await _tracker.evaluate();
     return ActionResult.success();
   }
 
   int _coinsFor(PetStage stage) => switch (stage) {
-        PetStage.bayi => GameRules.playCoinsBayi,
-        PetStage.remaja => GameRules.playCoinsRemaja,
-        PetStage.dewasa => GameRules.playCoinsDewasa,
-      };
+    PetStage.bayi => GameRules.playCoinsBayi,
+    PetStage.remaja => GameRules.playCoinsRemaja,
+    PetStage.dewasa => GameRules.playCoinsDewasa,
+  };
 }

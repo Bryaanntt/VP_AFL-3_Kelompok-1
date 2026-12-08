@@ -105,4 +105,3 @@ class _AchievementBannerState extends State<AchievementBanner> {
     );
   }
 }
-

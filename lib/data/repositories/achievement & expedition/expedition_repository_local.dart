@@ -22,8 +22,8 @@ class ExpeditionRepositoryImpl extends ExpeditionRepository {
   ExpeditionRepositoryImpl({
     required ExpeditionService service,
     required StorageService storage,
-  })  : _service = service,
-        _storage = storage {
+  }) : _service = service,
+       _storage = storage {
     _loadFromStorage();
   }
 
@@ -65,8 +65,9 @@ class ExpeditionRepositoryImpl extends ExpeditionRepository {
   @override
   Future<List<String>> completeFinishedExpeditions(int currentHour) async {
     // FR-EKS-04: jam == endHour masih dihitung jam ekspedisi (Modul A sudah menambah Hunger +5 lebih dulu), baru setelah itu hewan pulang.
-    final finished =
-        _runningExpeditions.where((e) => currentHour >= e.endHour).toList();
+    final finished = _runningExpeditions
+        .where((e) => currentHour >= e.endHour)
+        .toList();
 
     if (finished.isEmpty) return [];
 
@@ -82,8 +83,9 @@ class ExpeditionRepositoryImpl extends ExpeditionRepository {
         )
         .toList();
 
-    _runningExpeditions =
-        _runningExpeditions.where((e) => currentHour < e.endHour).toList();
+    _runningExpeditions = _runningExpeditions
+        .where((e) => currentHour < e.endHour)
+        .toList();
     _pendingRewards = [..._pendingRewards, ...newRewards];
 
     await _saveRunning();
@@ -109,8 +111,9 @@ class ExpeditionRepositoryImpl extends ExpeditionRepository {
       // jalan, sehingga reward tetap pending (FR-EKS-05).
       final result = await _service.claimReward(reward.destinationId);
 
-      _pendingRewards =
-          _pendingRewards.where((r) => r.id != reward.id).toList();
+      _pendingRewards = _pendingRewards
+          .where((r) => r.id != reward.id)
+          .toList();
       await _savePending();
       notifyListeners();
 

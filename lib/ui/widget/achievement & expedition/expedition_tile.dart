@@ -17,8 +17,9 @@ class ExpeditionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final statusText =
-        remainingHours > 0 ? 'Sisa $remainingHours jam' : 'Selesai';
+    final statusText = remainingHours > 0
+        ? 'Sisa $remainingHours jam'
+        : 'Selesai';
 
     return Card(
       child: ListTile(

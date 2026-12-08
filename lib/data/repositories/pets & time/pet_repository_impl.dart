@@ -69,29 +69,29 @@ class PetRepositoryImpl extends ChangeNotifier implements PetRepository {
 
 // Every Pet field must be listed (NFR-DAT-01).
 Map<String, dynamic> _petToMap(Pet pet) => {
-      'id': pet.id,
-      'name': pet.name,
-      'hunger': pet.hunger,
-      'happiness': pet.happiness,
-      'energy': pet.energy,
-      'age': pet.age,
-      'carePoints': pet.carePoints,
-      'lastPlayedHour': pet.lastPlayedHour,
-      'sickHours': pet.sickHours,
-      'lastVitaminDay': pet.lastVitaminDay,
-      'appearance': pet.appearance,
-    };
+  'id': pet.id,
+  'name': pet.name,
+  'hunger': pet.hunger,
+  'happiness': pet.happiness,
+  'energy': pet.energy,
+  'age': pet.age,
+  'carePoints': pet.carePoints,
+  'lastPlayedHour': pet.lastPlayedHour,
+  'sickHours': pet.sickHours,
+  'lastVitaminDay': pet.lastVitaminDay,
+  'appearance': pet.appearance,
+};
 
 Pet _petFromMap(Map<String, dynamic> map) => Pet(
-      id: map['id'] as String,
-      name: map['name'] as String,
-      hunger: map['hunger'] as int,
-      happiness: map['happiness'] as int,
-      energy: map['energy'] as int,
-      age: map['age'] as int,
-      carePoints: map['carePoints'] as int,
-      lastPlayedHour: map['lastPlayedHour'] as int,
-      sickHours: map['sickHours'] as int,
-      lastVitaminDay: map['lastVitaminDay'] as int?,
-      appearance: map['appearance'] as int? ?? 0,
-    );
+  id: map['id'] as String,
+  name: map['name'] as String,
+  hunger: map['hunger'] as int,
+  happiness: map['happiness'] as int,
+  energy: map['energy'] as int,
+  age: map['age'] as int,
+  carePoints: map['carePoints'] as int,
+  lastPlayedHour: map['lastPlayedHour'] as int,
+  sickHours: map['sickHours'] as int,
+  lastVitaminDay: map['lastVitaminDay'] as int?,
+  appearance: map['appearance'] as int? ?? 0,
+);

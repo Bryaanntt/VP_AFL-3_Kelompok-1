@@ -46,9 +46,8 @@ class _AppShellState extends State<AppShell> {
   }
 
   void _openWallet() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: widget.walletPageBuilder),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: widget.walletPageBuilder));
   }
 
   @override

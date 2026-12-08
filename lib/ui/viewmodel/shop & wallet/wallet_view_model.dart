@@ -5,7 +5,7 @@ import '../../../domain/models/shop & wallet/wallet_transaction.dart';
 
 class WalletViewModel extends ChangeNotifier {
   WalletViewModel({required WalletRepository walletRepository})
-      : _wallet = walletRepository {
+    : _wallet = walletRepository {
     _wallet.addListener(notifyListeners);
   }
 

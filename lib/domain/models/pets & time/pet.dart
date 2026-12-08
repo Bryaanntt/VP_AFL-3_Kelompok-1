@@ -16,11 +16,9 @@ class Pet {
     this.sickHours = 0,
     this.lastVitaminDay,
     this.appearance = 0,
-  })  : assert(hunger >= GameRules.statMin && hunger <= GameRules.statMax),
-        assert(
-          happiness >= GameRules.statMin && happiness <= GameRules.statMax,
-        ),
-        assert(energy >= GameRules.statMin && energy <= GameRules.statMax);
+  }) : assert(hunger >= GameRules.statMin && hunger <= GameRules.statMax),
+       assert(happiness >= GameRules.statMin && happiness <= GameRules.statMax),
+       assert(energy >= GameRules.statMin && energy <= GameRules.statMax);
 
   factory Pet.newborn({
     required String id,
@@ -128,16 +126,16 @@ class Pet {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        name,
-        hunger,
-        happiness,
-        energy,
-        age,
-        carePoints,
-        lastPlayedHour,
-        sickHours,
-        lastVitaminDay,
-        appearance,
-      );
+    id,
+    name,
+    hunger,
+    happiness,
+    energy,
+    age,
+    carePoints,
+    lastPlayedHour,
+    sickHours,
+    lastVitaminDay,
+    appearance,
+  );
 }

@@ -16,9 +16,9 @@ class StartExpeditionUseCase {
     required PetRepository pets,
     required ExpeditionRepository expeditions,
     required GameClockRepository clock,
-  })  : _pets = pets,
-        _expeditions = expeditions,
-        _clock = clock;
+  }) : _pets = pets,
+       _expeditions = expeditions,
+       _clock = clock;
 
   final PetRepository _pets;
   final ExpeditionRepository _expeditions;

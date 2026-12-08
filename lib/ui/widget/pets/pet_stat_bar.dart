@@ -41,10 +41,7 @@ class PetStatBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          SizedBox(
-            width: 32,
-            child: Text('$value', textAlign: TextAlign.end),
-          ),
+          SizedBox(width: 32, child: Text('$value', textAlign: TextAlign.end)),
         ],
       ),
     );

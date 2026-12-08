@@ -30,7 +30,7 @@ class FeedChoice {
 
 /// Screen state of the Pets tab. The View knows only this class (NFR-ARS-02).
 class PetViewModel extends ChangeNotifier {
-    PetViewModel({
+  PetViewModel({
     required this._petRepository,
     required this._gameClockRepository,
     required this._expeditionRepository,
@@ -84,15 +84,15 @@ class PetViewModel extends ChangeNotifier {
 
   /// Items the player can give with Feed, taken from the inventory (UI-02).
   List<FeedChoice> get feedChoices => [
-        for (final entry in _inventoryRepository.entries)
-          if (GameRules.feedableItemIds.contains(entry.itemId) &&
-              entry.quantity > 0)
-            FeedChoice(
-              itemId: entry.itemId,
-              name: GameRules.itemNames[entry.itemId] ?? entry.itemId,
-              quantity: entry.quantity,
-            ),
-      ];
+    for (final entry in _inventoryRepository.entries)
+      if (GameRules.feedableItemIds.contains(entry.itemId) &&
+          entry.quantity > 0)
+        FeedChoice(
+          itemId: entry.itemId,
+          name: GameRules.itemNames[entry.itemId] ?? entry.itemId,
+          quantity: entry.quantity,
+        ),
+  ];
 
   /// The running expedition of [petId], or null if the pet is at home.
   /// The View shows "On expedition until Hour n" from [Expedition.endHour].
@@ -110,33 +110,33 @@ class PetViewModel extends ChangeNotifier {
 
   /// Skip 1 hour (FR-WKT-01).
   Future<void> skipHour() => _run(() async {
-        if (_petRepository.pets.isEmpty) return;
-        final result = await _advanceTime();
-        _showRunaways(result.runawayPetNames);
-      });
+    if (_petRepository.pets.isEmpty) return;
+    final result = await _advanceTime();
+    _showRunaways(result.runawayPetNames);
+  });
 
   /// Sleep: the selected pet sleeps for 3 hours (FR-PET-04).
   Future<void> sleep() => _run(() async {
-        final pet = selectedPet;
-        if (pet == null) return;
-        final result = await _sleepPet(pet.id);
-        _showRejection(result.action);
-        if (result.action.isSuccess) _showRunaways(result.runawayPetNames);
-      });
+    final pet = selectedPet;
+    if (pet == null) return;
+    final result = await _sleepPet(pet.id);
+    _showRejection(result.action);
+    if (result.action.isSuccess) _showRunaways(result.runawayPetNames);
+  });
 
   /// Play with the selected pet (FR-PET-03).
   Future<void> play() => _run(() async {
-        final pet = selectedPet;
-        if (pet == null) return;
-        _showRejection(await _playPet(pet.id));
-      });
+    final pet = selectedPet;
+    if (pet == null) return;
+    _showRejection(await _playPet(pet.id));
+  });
 
   /// Give [itemId] from the inventory to the selected pet (FR-PET-05).
   Future<void> feed(String itemId) => _run(() async {
-        final pet = selectedPet;
-        if (pet == null) return;
-        _showRejection(await _feedPet(petId: pet.id, itemId: itemId));
-      });
+    final pet = selectedPet;
+    if (pet == null) return;
+    _showRejection(await _feedPet(petId: pet.id, itemId: itemId));
+  });
 
   /// Adopt a pet named [name]. Used for the first pet (UI-01), free
   /// adoption after all pets ran away (FR-PET-08) and normal adoption

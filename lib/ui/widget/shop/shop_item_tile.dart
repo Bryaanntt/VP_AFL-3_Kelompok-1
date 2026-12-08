@@ -6,11 +6,7 @@ import '../../viewmodel/shop & wallet/shop_view_model.dart';
 
 /// Card widget displaying an item in the shop catalog with quantity selector and Buy button.
 class ShopItemTile extends StatelessWidget {
-  const ShopItemTile({
-    super.key,
-    required this.item,
-    required this.viewModel,
-  });
+  const ShopItemTile({super.key, required this.item, required this.viewModel});
 
   final Item item;
   final ShopViewModel viewModel;
@@ -54,10 +50,7 @@ class ShopItemTile extends StatelessWidget {
                       : null,
                   icon: const Icon(Icons.remove),
                 ),
-                Text(
-                  '$qty',
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
+                Text('$qty', style: Theme.of(context).textTheme.bodyLarge),
                 IconButton(
                   onPressed: qty < GameRules.maxBuyQuantity && !isBuying
                       ? () => viewModel.setQuantity(item, qty + 1)

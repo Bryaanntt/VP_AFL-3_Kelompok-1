@@ -10,11 +10,7 @@ class WalletTransaction {
   final int amount;
   final String description;
 
-  WalletTransaction copyWith({
-    int? hour,
-    int? amount,
-    String? description,
-  }) {
+  WalletTransaction copyWith({int? hour, int? amount, String? description}) {
     return WalletTransaction(
       hour: hour ?? this.hour,
       amount: amount ?? this.amount,

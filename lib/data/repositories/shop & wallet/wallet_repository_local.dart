@@ -22,12 +22,17 @@ class WalletRepositoryImpl extends WalletRepository {
     if (raw == null) return;
     _transactions
       ..clear()
-      ..addAll((jsonDecode(raw) as List).map((e) => WalletTransaction(
+      ..addAll(
+        (jsonDecode(raw) as List).map(
+          (e) => WalletTransaction(
             hour: e['hour'] as int,
             amount: e['amount'] as int,
             description: e['description'] as String,
-          )));
-    _balance = GameRules.startingCoins +
+          ),
+        ),
+      );
+    _balance =
+        GameRules.startingCoins +
         _transactions.fold(0, (sum, t) => sum + t.amount);
     notifyListeners();
   }
@@ -39,10 +44,10 @@ class WalletRepositoryImpl extends WalletRepository {
   List<WalletTransaction> get transactions => List.unmodifiable(_transactions);
 
   @override
-  List<WalletTransaction> recentTransactions({int? limit}) =>
-      _transactions.reversed
-          .take(limit ?? GameRules.walletHistoryLimit)
-          .toList();
+  List<WalletTransaction> recentTransactions({int? limit}) => _transactions
+      .reversed
+      .take(limit ?? GameRules.walletHistoryLimit)
+      .toList();
 
   @override
   Future<ActionResult> record({
@@ -55,7 +60,8 @@ class WalletRepositoryImpl extends WalletRepository {
       return ActionResult.rejected(Messages.notEnoughCoins);
     }
     _transactions.add(
-        WalletTransaction(hour: hour, amount: amount, description: description));
+      WalletTransaction(hour: hour, amount: amount, description: description),
+    );
     _balance += amount;
     notifyListeners();
     await _save();
@@ -63,13 +69,17 @@ class WalletRepositoryImpl extends WalletRepository {
   }
 
   Future<void> _save() => _storage.setString(
-        _key,
-        jsonEncode(_transactions
-            .map((t) => {
-                  'hour': t.hour,
-                  'amount': t.amount,
-                  'description': t.description,
-                })
-            .toList()),
-      );
+    _key,
+    jsonEncode(
+      _transactions
+          .map(
+            (t) => {
+              'hour': t.hour,
+              'amount': t.amount,
+              'description': t.description,
+            },
+          )
+          .toList(),
+    ),
+  );
 }

@@ -116,9 +116,7 @@ Future<Dependencies> buildDependencies() async {
     sellItem: sellItemUseCase,
   );
 
-  final walletViewModel = WalletViewModel(
-    walletRepository: walletRepository,
-  );
+  final walletViewModel = WalletViewModel(walletRepository: walletRepository);
 
   // Shared: coin balance and hour for the app bar on every screen.
   final statusBarViewModel = StatusBarViewModel(
