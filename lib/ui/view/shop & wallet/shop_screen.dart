@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../domain/models/item.dart';
 import '../../../domain/rules/game_rules.dart';
 import '../../viewmodel/shop & wallet/shop_view_model.dart';
+import '../../widget/shop/shop_item_tile.dart';
 
 /// UI-03. Isi tab Shop (Scaffold + AppBar disediakan app_shell).
 class ShopScreen extends StatefulWidget {
@@ -64,7 +64,8 @@ class _ShopScreenState extends State<ShopScreen> {
                 children: [
                   Text('Katalog', style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: 8),
-                  for (final item in vm.catalog) _CatalogCard(item: item, vm: vm),
+                  for (final item in vm.catalog)
+                    ShopItemTile(item: item, viewModel: vm),
                   const SizedBox(height: 16),
                   Text('Tas ${vm.capacityLabel}',
                       style: Theme.of(context).textTheme.titleLarge),
@@ -87,60 +88,6 @@ class _ShopScreenState extends State<ShopScreen> {
           ],
         );
       },
-    );
-  }
-}
-
-class _CatalogCard extends StatelessWidget {
-  const _CatalogCard({required this.item, required this.vm});
-  final Item item;
-  final ShopViewModel vm;
-
-  @override
-  Widget build(BuildContext context) {
-    final qty = vm.quantityFor(item);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(item.name,
-                      style: Theme.of(context).textTheme.titleMedium),
-                ),
-                Text('${item.price} koin'),
-              ],
-            ),
-            Text(vm.effectLabel(item)),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                IconButton(
-                  onPressed: qty > 1 && !vm.isBuying
-                      ? () => vm.setQuantity(item, qty - 1)
-                      : null,
-                  icon: const Icon(Icons.remove),
-                ),
-                Text('$qty'),
-                IconButton(
-                  onPressed: qty < GameRules.maxBuyQuantity && !vm.isBuying
-                      ? () => vm.setQuantity(item, qty + 1)
-                      : null,
-                  icon: const Icon(Icons.add),
-                ),
-                const Spacer(),
-                FilledButton(
-                  onPressed: vm.isBuying ? null : () => vm.buy(item),
-                  child: const Text('Beli'),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
