@@ -5,6 +5,7 @@ import '../../../domain/rules/game_rules.dart';
 import '../../../domain/rules/messages.dart';
 import '../../viewmodel/pets & time/pet_view_model.dart';
 import '../../widget/pets/pet_stat_bar.dart';
+import '../../widget/pets/pet_avatar.dart';
 
 /// Pets tab (UI-01 and UI-02). Knows only [PetViewModel] (NFR-ARS-02) and
 /// imports no repository, use-case or service.
@@ -168,6 +169,14 @@ class _PetScreenState extends State<PetScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Center(
+                      child: PetAvatar(
+                        appearance: pet.appearance,
+                        status: pet.status,
+                        stage: pet.stage,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     Row(
                       children: [
                         Expanded(
