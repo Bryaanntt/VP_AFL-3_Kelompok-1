@@ -12,8 +12,7 @@ class AchievementRepositoryImpl extends AchievementRepository {
   List<Achievement> _achievements = _defaultAchievements();
   int _claimedExpeditionCount = 0;
 
-  AchievementRepositoryImpl({required StorageService storage})
-      : _storage = storage {
+  AchievementRepositoryImpl({required this._storage}) {
     _loadFromStorage();
   }
 
