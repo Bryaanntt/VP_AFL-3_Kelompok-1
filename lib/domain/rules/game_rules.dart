@@ -77,6 +77,32 @@ class GameRules {
   static const int obatHappinessGain = 30;
   static const int vitaminEnergyGain = 40;
 
+    // Item ids (same ids as ShopService). Feed needs them to apply effects.
+  static const String ikanItemId = 'ikan';
+  static const String obatItemId = 'obat';
+  static const String vitaminItemId = 'vitamin';
+
+  // Food is rejected with "Masih kenyang" when Hunger is low (FR-PET-05).
+  static const Set<String> foodItemIds = {biskuitItemId, ikanItemId};
+
+  // Items that can be given through Feed. Bola is a toy, not feedable.
+  static const Set<String> feedableItemIds = {
+    biskuitItemId,
+    ikanItemId,
+    obatItemId,
+    vitaminItemId,
+  };
+
+  // Display names for the Feed choices. The shop catalog is only loaded when
+  // the Shop tab opens, so the Pets tab cannot depend on it.
+  static const Map<String, String> itemNames = {
+    biskuitItemId: 'Biskuit',
+    ikanItemId: 'Ikan Bakar',
+    obatItemId: 'Obat',
+    vitaminItemId: 'Vitamin',
+    bolaItemId: 'Bola',
+  };
+  
   // Adoption and naming (FR-PET-01, FR-PET-07, UI-01)
   static const int adoptCost = 150;
   static const int maxPets = 3;
@@ -86,6 +112,9 @@ class GameRules {
   // Running away (FR-PET-09)
   static const int runAwaySickHours = 24;
 
+  // Full bag on claim: the reward item becomes coins worth this percent
+  // of its price (FR-EKS-05)
+  static const int fullBagRewardPercent = 50;
   // Module B: Shop and wallet
   static const int startingCoins = 100;
   static const int startingBiskuit = 2;
@@ -96,4 +125,26 @@ class GameRules {
   static const String biskuitItemId = 'biskuit';
   static const String bolaItemId = 'bola';
   static const int sellRefundPercent = 50;
+  static const Map<String, int> itemPrices = {
+    'biskuit': 10,
+    'ikan': 25,
+    'obat': 40,
+    'vitamin': 35,
+    'bola': 30,
+  };
+
+  // Module C: Expeditions and achievements
+  // Coin reward for each achievement (SRS 3.5)
+  static const int rewardFirstFriend = 10;
+  static const int rewardVet = 15; 
+  static const int rewardExplorer = 30; 
+  static const int rewardBigFamily = 50;
+  static const int rewardGrownUp = 40; 
+  static const int rewardTycoon = 20; 
+
+  // Unlock conditions (used by AchievementTracker)
+  static const int explorerClaimTarget = 3;
+  static const int bigFamilyPetTarget = 3;
+  static const int tycoonBalanceTarget = 300;
+  
 }

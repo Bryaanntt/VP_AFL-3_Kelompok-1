@@ -22,8 +22,7 @@ class GameClockRepositoryImpl extends ChangeNotifier
 
   @override
   Future<void> load() async {
-    final raw = await _storage.getString(_storageKey);
-    _hour = int.tryParse(raw ?? '') ?? GameRules.initialHour;
+    _hour = _storage.getInt(_storageKey) ?? GameRules.initialHour;
     notifyListeners();
   }
 
@@ -31,6 +30,6 @@ class GameClockRepositoryImpl extends ChangeNotifier
   Future<void> advanceOneHour() async {
     _hour += 1;
     notifyListeners();
-    await _storage.setString(_storageKey, _hour.toString());
+    await _storage.setInt(_storageKey, _hour);
   }
 }
