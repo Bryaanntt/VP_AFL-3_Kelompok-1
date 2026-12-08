@@ -18,9 +18,26 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'PiaraKu',
+      title: 'Paw Patrol',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.transparent,
+          scrolledUnderElevation: 0,
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide.none,
+          ),
+        ),
+        cardTheme: CardThemeData(
+          elevation: 0,
+          color: Colors.white,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        ),
       ),
       builder: (context, child) => Stack(
         children: [
@@ -37,7 +54,7 @@ class App extends StatelessWidget {
         statusBarViewModel: dependencies.statusBarViewModel,
         tabs: [
           AppTab(
-            label: 'Peliharaan',
+            label: 'Paw Patrol',
             icon: Icons.pets,
             builder: (_) => PetScreen(viewModel: dependencies.petViewModel),
           ),
