@@ -21,13 +21,12 @@ class SleepPetResult {
 /// clock advances 3 times. Each hour runs the full FR-WKT-02 steps through
 /// [AdvanceTimeUseCase]; the other pets follow their own state.
 class SleepPetUseCase {
-  SleepPetUseCase({
+    SleepPetUseCase({
     required PetRepository petRepository,
     required ExpeditionRepository expeditionRepository,
-    required AdvanceTimeUseCase advanceTime,
+    required this._advanceTime,
   })  : _pets = petRepository,
-        _expeditions = expeditionRepository,
-        _advanceTime = advanceTime;
+        _expeditions = expeditionRepository;
 
   final PetRepository _pets;
   final ExpeditionRepository _expeditions;
