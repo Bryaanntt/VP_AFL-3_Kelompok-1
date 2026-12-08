@@ -24,6 +24,7 @@ import 'domain/usecases/pets/sleep_pet_use_case.dart';
 import 'domain/usecases/shop/buy_item_use_case.dart';
 import 'domain/usecases/shop/sell_item_use_case.dart';
 import 'ui/viewmodel/pets & time/pet_view_model.dart';
+import 'ui/viewmodel/shared/status_bar_view_model.dart';
 import 'ui/viewmodel/shop & wallet/shop_view_model.dart';
 import 'ui/viewmodel/shop & wallet/wallet_view_model.dart';
 
@@ -44,6 +45,7 @@ class Dependencies {
     required this.achievementRepository,
     required this.achievementTracker,
     required this.petViewModel,
+    required this.statusBarViewModel,
   });
 
   final PetRepository petRepository;
@@ -59,6 +61,7 @@ class Dependencies {
   final AchievementRepository achievementRepository;
   final AchievementTracker achievementTracker;
   final PetViewModel petViewModel;
+  final StatusBarViewModel statusBarViewModel;
 }
 
 /// The single place where everything is assembled (NFR-ARS-04). Each
@@ -109,7 +112,15 @@ Future<Dependencies> buildDependencies() async {
     walletRepository: walletRepository,
   );
 
+  // Shared: coin balance and hour for the app bar on every screen.
+  final statusBarViewModel = StatusBarViewModel(
+    walletRepository: walletRepository,
+    gameClockRepository: gameClockRepository,
+  );
+
   // Module C. start() listens to wallet and pets, so it runs after load().
+  // TODO(Module C): StartExpeditionUseCase, ClaimRewardUseCase,
+  // ExpeditionViewModel and AchievementViewModel are not assembled yet.
   final achievementTracker = AchievementTracker(
     achievements: achievementRepository,
     wallet: walletRepository,
@@ -177,5 +188,6 @@ Future<Dependencies> buildDependencies() async {
     achievementRepository: achievementRepository,
     achievementTracker: achievementTracker,
     petViewModel: petViewModel,
+    statusBarViewModel: statusBarViewModel,
   );
 }
