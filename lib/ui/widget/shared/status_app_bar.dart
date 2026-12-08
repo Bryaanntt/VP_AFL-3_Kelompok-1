@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../viewmodel/shared/status_bar_view_model.dart';
 
-/// App bar for every screen: title, coin chip and "Jam n" (SRS 3.1).
-/// Tapping the coin chip calls [onCoinTap], which opens the Wallet screen.
 class StatusAppBar extends StatelessWidget implements PreferredSizeWidget {
   const StatusAppBar({
     super.key,
@@ -25,6 +23,17 @@ class StatusAppBar extends StatelessWidget implements PreferredSizeWidget {
       listenable: viewModel,
       builder: (context, _) {
         return AppBar(
+          leading: Padding(
+            padding: const EdgeInsets.all(8),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.asset(
+                'assets/icon/app_icon.png',
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => const Icon(Icons.pets),
+              ),
+            ),
+          ),
           title: Text(title),
           actions: [
             ActionChip(

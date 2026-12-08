@@ -291,7 +291,7 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.pets, size: 64),
+            Image.asset('assets/icon/app_icon.png', width: 96, height: 96),
             const SizedBox(height: 16),
             Text(
               title,
