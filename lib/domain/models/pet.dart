@@ -16,6 +16,7 @@ class Pet {
     required this.lastPlayedHour,
     this.sickHours = 0,
     this.lastVitaminDay,
+    this.appearance = 0,
   })  : assert(hunger >= GameRules.statMin && hunger <= GameRules.statMax),
         assert(
           happiness >= GameRules.statMin && happiness <= GameRules.statMax,
@@ -28,6 +29,7 @@ class Pet {
     required String id,
     required String name,
     required int currentHour,
+    int appearance = 0,
   }) {
     return Pet(
       id: id,
@@ -38,6 +40,7 @@ class Pet {
       age: 0,
       carePoints: 0,
       lastPlayedHour: currentHour,
+      appearance: appearance,
     );
   }
 
@@ -66,6 +69,11 @@ class Pet {
   /// Game day of the last Vitamin given to this pet, or null if never
   /// (once per pet per day, FR-PET-05).
   final int? lastVitaminDay;
+
+  /// Which look the pet has, from 0 to GameRules.petAppearanceCount - 1.
+  /// Part of the pet's identity like [name], so it is stored and cannot be
+  /// changed by [copyWith].
+  final int appearance;
 
   /// Checked top to bottom, the first match wins.
   PetStatus get status {
@@ -111,6 +119,7 @@ class Pet {
       lastPlayedHour: lastPlayedHour ?? this.lastPlayedHour,
       sickHours: sickHours ?? this.sickHours,
       lastVitaminDay: lastVitaminDay ?? this.lastVitaminDay,
+      appearance: appearance,
     );
   }
 
@@ -130,7 +139,8 @@ class Pet {
           other.carePoints == carePoints &&
           other.lastPlayedHour == lastPlayedHour &&
           other.sickHours == sickHours &&
-          other.lastVitaminDay == lastVitaminDay;
+          other.lastVitaminDay == lastVitaminDay &&
+          other.appearance == appearance;
 
   @override
   int get hashCode => Object.hash(
@@ -144,5 +154,6 @@ class Pet {
         lastPlayedHour,
         sickHours,
         lastVitaminDay,
+        appearance,
       );
 }
