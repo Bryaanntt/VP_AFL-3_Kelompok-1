@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../domain/rules/game_rules.dart';
 import '../../viewmodel/shop & wallet/shop_view_model.dart';
 import '../../widget/shop/shop_item_tile.dart';
 
