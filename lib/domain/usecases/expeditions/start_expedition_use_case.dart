@@ -10,7 +10,6 @@ import '../../rules/messages.dart';
 
 /// Sends a pet on an expedition (FR-EKS-02, FR-EKS-03).
 
-/// It never contacts the server: [Destination] was already loaded by the
 /// Expeditions screen (FR-EKS-01).
 class StartExpeditionUseCase {
   StartExpeditionUseCase({
