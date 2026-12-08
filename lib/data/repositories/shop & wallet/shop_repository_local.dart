@@ -1,4 +1,4 @@
-import '../../../domain/models/item.dart';
+import '../../../domain/models/shop & wallet/item.dart';
 import '../../services/shop/shop_service.dart';
 import 'shop_repository.dart';
 

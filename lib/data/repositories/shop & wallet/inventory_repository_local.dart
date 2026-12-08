@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import '../../../domain/models/inventory_entry.dart';
+import '../../../domain/models/shop & wallet/inventory_entry.dart';
 import '../../../domain/rules/game_rules.dart';
 import '../../services/storage_service.dart';
 import 'inventory_repository.dart';

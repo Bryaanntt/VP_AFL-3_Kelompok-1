@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../data/repositories/shop & wallet/wallet_repository.dart';
-import '../../../domain/models/wallet_transaction.dart';
+import '../../../domain/models/shop & wallet/wallet_transaction.dart';
 
 class WalletViewModel extends ChangeNotifier {
   WalletViewModel({required WalletRepository walletRepository})

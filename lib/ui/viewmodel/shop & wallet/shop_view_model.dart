@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../data/repositories/shop & wallet/inventory_repository.dart';
 import '../../../data/repositories/shop & wallet/shop_repository.dart';
-import '../../../domain/models/item.dart';
+import '../../../domain/models/shop & wallet/item.dart';
 import '../../../domain/rules/game_rules.dart';
 import '../../../domain/rules/messages.dart';
 import '../../../domain/usecases/shop/buy_item_use_case.dart';

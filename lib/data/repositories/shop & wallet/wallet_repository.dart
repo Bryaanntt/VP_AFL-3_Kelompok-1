@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../domain/models/wallet_transaction.dart';
+import '../../../domain/models/shop & wallet/wallet_transaction.dart';
 import '../../../domain/results/action_result.dart';
 
 /// Pemilik tunggal koin dan transaksi (NFR-ARS-07, FR-TKO-05..07).

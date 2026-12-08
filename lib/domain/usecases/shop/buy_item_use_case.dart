@@ -2,7 +2,7 @@ import '../../../data/repositories/pets & time/game_clock_repository.dart';
 import '../../../data/repositories/shop & wallet/inventory_repository.dart';
 import '../../../data/repositories/shop & wallet/shop_repository.dart';
 import '../../../data/repositories/shop & wallet/wallet_repository.dart';
-import '../../models/item.dart';
+import '../../models/shop & wallet/item.dart';
 import '../../results/action_result.dart';
 import '../../rules/game_rules.dart';
 import '../../rules/messages.dart';

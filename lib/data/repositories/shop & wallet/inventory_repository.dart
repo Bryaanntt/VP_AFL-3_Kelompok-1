@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../domain/models/inventory_entry.dart';
+import '../../../domain/models/shop & wallet/inventory_entry.dart';
 
 /// Pemilik tunggal data inventori (NFR-ARS-07). Kontrak antar-modul:
 /// Module A (Feed/Play) dan Module C (klaim hadiah) memakai kelas ini.
