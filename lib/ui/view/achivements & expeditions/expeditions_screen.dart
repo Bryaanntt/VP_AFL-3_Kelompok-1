@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../domain/models/achievement & expedition/destination.dart';
 import '../../../domain/models/achievement & expedition/pending_reward.dart';
-import '../../../domain/models/pet.dart';
+import '../../../domain/models/pets & time/pet.dart';
 import '../../../domain/results/action_result.dart';
 import '../../viewmodel/achivements & expeditions/expeditions_view_model.dart';
 import '../../widget/achivements & expeditions/expedition_tile.dart';

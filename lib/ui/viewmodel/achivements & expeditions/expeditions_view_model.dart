@@ -6,7 +6,7 @@ import '../../../data/repositories/pets & time/pet_repository.dart';
 import '../../../domain/models/achievement & expedition/destination.dart';
 import '../../../domain/models/achievement & expedition/expedition.dart';
 import '../../../domain/models/achievement & expedition/pending_reward.dart';
-import '../../../domain/models/pet.dart';
+import '../../../domain/models/pets & time/pet.dart';
 import '../../../domain/results/action_result.dart';
 import '../../../domain/rules/messages.dart';
 import '../../../domain/usecases/expeditions/claim_reward_use_case.dart';

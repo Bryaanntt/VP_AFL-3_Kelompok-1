@@ -1,11 +1,7 @@
 import 'game_rules.dart';
-/// Every user-facing Indonesian string of the SRS, written exactly as quoted
-/// there and defined once. Rejection messages are shown in SnackBars; the
-/// transaction descriptions are stored in the wallet history.
 class Messages {
   const Messages._();
 
-  // Shared
   static const String notEnoughCoins = 'Koin tidak cukup';
   static const String onExpedition = 'Sedang berekspedisi';
 
@@ -19,9 +15,7 @@ class Messages {
   static const String stillFull = 'Masih kenyang';
   static const String vitaminAlreadyTaken = 'Sudah minum vitamin hari ini';
   static const String maxPets = 'Maksimal 3 peliharaan';
-    // Pet name validation (FR-PET-01, UI-01). The SRS gives no exact text for
-  // these two, so the wording is ours. The numbers come from GameRules
-  // (NFR-ARS-10).
+  
   static String get petNameLength =>
       'Nama harus ${GameRules.petNameMinLength}-${GameRules.petNameMaxLength} '
       'karakter';

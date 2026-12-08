@@ -5,9 +5,9 @@ import '../../../data/repositories/pets & time/game_clock_repository.dart';
 import '../../../data/repositories/pets & time/pet_repository.dart';
 import '../../../data/repositories/shop & wallet/wallet_repository.dart';
 import '../../models/achievement & expedition/achievement.dart';
-import '../../models/pet.dart';
-import '../../models/pet_stage.dart';
-import '../../models/pet_status.dart';
+import '../../models/pets & time/pet.dart';
+import '../../models/pets & time/pet_stage.dart';
+import '../../models/pets & time/pet_status.dart';
 import '../../rules/game_rules.dart';
 import '../../rules/messages.dart';
 

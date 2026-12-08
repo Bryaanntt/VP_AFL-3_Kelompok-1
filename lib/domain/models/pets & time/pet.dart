@@ -1,9 +1,8 @@
-import '../rules/game_rules.dart';
+import '../../rules/game_rules.dart';
 import 'pet_stage.dart';
 import 'pet_status.dart';
 
-/// Immutable pet data. Status and stage are derived, never stored
-/// (NFR-ARS-08). Every change goes through [copyWith] (NFR-ARS-11).
+/// (NFR-ARS-08)
 class Pet {
   const Pet({
     required this.id,
@@ -23,8 +22,6 @@ class Pet {
         ),
         assert(energy >= GameRules.statMin && energy <= GameRules.statMax);
 
-  /// A new pet (first pet or adoption) with the initial values of the SRS.
-  /// [currentHour] is the game hour at creation time.
   factory Pet.newborn({
     required String id,
     required String name,
@@ -44,38 +41,27 @@ class Pet {
     );
   }
 
-  /// Stable identity. Names are unique too (FR-PET-01), but an id keeps
-  /// references from other modules (e.g. expeditions) valid.
   final String id;
   final String name;
 
-  /// Stats, always between GameRules.statMin and GameRules.statMax.
   final int hunger;
   final int happiness;
   final int energy;
 
-  /// Age in game hours.
   final int age;
 
-  /// Care points (CP, Poin Perawatan).
   final int carePoints;
 
-  /// Game hour of the last Play, used by TW-12 (Bored).
   final int lastPlayedHour;
 
   /// Consecutive sick hours, used for running away (FR-PET-09).
   final int sickHours;
 
-  /// Game day of the last Vitamin given to this pet, or null if never
-  /// (once per pet per day, FR-PET-05).
+  /// Game day of the last Vitamin given to this pet, or null if never (once per pet per day, FR-PET-05).
   final int? lastVitaminDay;
 
-  /// Which look the pet has, from 0 to GameRules.petAppearanceCount - 1.
-  /// Part of the pet's identity like [name], so it is stored and cannot be
-  /// changed by [copyWith].
   final int appearance;
 
-  /// Checked top to bottom, the first match wins.
   PetStatus get status {
     if (hunger >= GameRules.sickHungerMin ||
         happiness <= GameRules.sickHappinessMax) {
@@ -95,8 +81,6 @@ class Pet {
     return PetStage.bayi;
   }
 
-  /// Stats passed here are clamped, so callers can add or subtract freely.
-  /// [id] cannot be changed. [lastVitaminDay] can be set but not cleared.
   Pet copyWith({
     String? name,
     int? hunger,

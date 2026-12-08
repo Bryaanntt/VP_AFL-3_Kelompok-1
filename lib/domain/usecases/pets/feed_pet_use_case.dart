@@ -2,15 +2,14 @@ import '../../../data/repositories/achievement & expedition/expedition_repositor
 import '../../../data/repositories/pets & time/game_clock_repository.dart';
 import '../../../data/repositories/pets & time/pet_repository.dart';
 import '../../../data/repositories/shop & wallet/inventory_repository.dart';
-import '../../models/pet.dart';
-import '../../models/pet_status.dart';
+import '../../models/pets & time/pet.dart';
+import '../../models/pets & time/pet_status.dart';
 import '../../results/action_result.dart';
 import '../../rules/game_rules.dart';
 import '../../rules/messages.dart';
 import '../expeditions/achievement_tracker.dart';
 
-/// Feed (FR-PET-05, FR-PET-06). The Pets module (A) uses the inventory of
-/// Module B through its abstract class only (NFR-ARS-06).
+/// Feed (FR-PET-05, FR-PET-06)
 class FeedPetUseCase {
   FeedPetUseCase({
     required PetRepository petRepository,
@@ -47,34 +46,27 @@ class FeedPetUseCase {
     }
 
     // FR-PET-05: checks run in this order and stop at the first rejection.
-    // A rejected item is never consumed, because nothing is removed yet.
     final isMedicine = itemId == GameRules.obatItemId;
     final isSick = pet.status == PetStatus.sakit;
 
-    // (1) Item not in inventory.
     if (_inventory.quantityOf(itemId) < 1) {
       return ActionResult.rejected(Messages.outOfStock);
     }
-    // (2) Sakit and the item is not Obat.
     if (isSick && !isMedicine) {
       return ActionResult.rejected(Messages.sickGiveMedicine);
     }
-    // (3) Not Sakit and the item is Obat.
     if (!isSick && isMedicine) {
       return ActionResult.rejected(Messages.notSick);
     }
-    // (4) Food while Hunger is below the minimum.
     if (GameRules.foodItemIds.contains(itemId) &&
         pet.hunger < GameRules.minHungerToEat) {
       return ActionResult.rejected(Messages.stillFull);
     }
-    // (5) Vitamin already given to this pet on the same day.
     if (itemId == GameRules.vitaminItemId &&
         pet.lastVitaminDay == _clock.day) {
       return ActionResult.rejected(Messages.vitaminAlreadyTaken);
     }
 
-    // Accepted. remove() returns false if the stock vanished meanwhile.
     if (!await _inventory.remove(itemId, 1)) {
       return ActionResult.rejected(Messages.outOfStock);
     }
@@ -90,7 +82,6 @@ class FeedPetUseCase {
     return ActionResult.success();
   }
 
-  /// FR-PET-06. Every accepted item also gives +1 CP. copyWith clamps stats.
   Pet _applyEffect(Pet pet, String itemId) {
     final cp = pet.carePoints + GameRules.carePointsPerAction;
     return switch (itemId) {

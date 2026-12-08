@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../domain/models/pet.dart';
+import '../../../domain/models/pets & time/pet.dart';
 import '../../services/storage_service.dart';
 import 'pet_repository.dart';
 
@@ -30,8 +30,6 @@ class PetRepositoryImpl extends ChangeNotifier implements PetRepository {
 
   @override
   Future<void> load() async {
-    // The service gives raw Maps. The repository turns them into Pet
-    // objects, so nothing above this layer ever sees a Map.
     final rawList = _storage.getObjectList(_storageKey);
     if (rawList == null) {
       // Nothing saved yet: first launch.
@@ -69,8 +67,7 @@ class PetRepositoryImpl extends ChangeNotifier implements PetRepository {
   }
 }
 
-// Map <-> Pet conversion lives here, so the domain model stays free of
-// storage details. Every Pet field must be listed (NFR-DAT-01).
+// Every Pet field must be listed (NFR-DAT-01).
 Map<String, dynamic> _petToMap(Pet pet) => {
       'id': pet.id,
       'name': pet.name,

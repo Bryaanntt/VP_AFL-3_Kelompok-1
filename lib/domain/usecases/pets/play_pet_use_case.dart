@@ -3,16 +3,14 @@ import '../../../data/repositories/pets & time/game_clock_repository.dart';
 import '../../../data/repositories/pets & time/pet_repository.dart';
 import '../../../data/repositories/shop & wallet/inventory_repository.dart';
 import '../../../data/repositories/shop & wallet/wallet_repository.dart';
-import '../../models/pet_stage.dart';
-import '../../models/pet_status.dart';
+import '../../models/pets & time/pet_stage.dart';
+import '../../models/pets & time/pet_status.dart';
 import '../../results/action_result.dart';
 import '../../rules/game_rules.dart';
 import '../../rules/messages.dart';
 import '../expeditions/achievement_tracker.dart';
 
-/// Play (FR-PET-03). Time does not advance. Needs the pet, the inventory
-/// (Bola), the wallet (coins) and the clock, so it is a use-case
-/// (NFR-ARS-05).
+/// Play (FR-PET-03)
 class PlayPetUseCase {
   PlayPetUseCase({
     required PetRepository petRepository,
@@ -52,9 +50,7 @@ class PlayPetUseCase {
     }
 
     final hour = _clock.hour;
-    // Bola applies to every pet and is never consumed.
     final hasBall = _inventory.quantityOf(GameRules.bolaItemId) > 0;
-    // Coins depend on the stage BEFORE this Play adds its care point.
     final coins = _coinsFor(pet.stage);
 
     final next = pet.copyWith(
@@ -69,14 +65,12 @@ class PlayPetUseCase {
     );
     await _pets.updatePet(next);
 
-    // Every coin change is a transaction (FR-TKO-05).
     await _wallet.record(
       hour: hour,
       amount: coins,
       description: Messages.play,
     );
 
-    // CP increased, so Tumbuh Dewasa may unlock (FR-PCP-02).
     await _tracker.evaluate();
     return ActionResult.success();
   }

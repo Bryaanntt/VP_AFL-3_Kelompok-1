@@ -16,12 +16,6 @@ class AppTab {
   final WidgetBuilder builder;
 }
 
-/// Frame of the whole app (SRS 3.1): a bottom navigation bar with one tab per
-/// [AppTab], and an app bar with the coin chip and "Jam n" on every tab.
-/// Tapping the coin chip opens the Wallet screen.
-///
-/// The shell does not know any screen or ViewModel except the one of its own
-/// app bar. The screens are passed in by [App], which owns the wiring.
 class AppShell extends StatefulWidget {
   const AppShell({
     super.key,
@@ -41,9 +35,7 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _index = 0;
 
-  /// Tabs that were opened at least once. A tab is built on its first visit
-  /// only, so the Shop catalog loads when Shop is first opened (FR-TKO-01),
-  /// and a built tab keeps its state when the player switches tabs.
+  /// A tab is built on its first visit only, so the Shop catalog loads when Shop is first opened (FR-TKO-01), and a built tab keeps its state when the player switches tabs.
   final Set<int> _visited = {0};
 
   void _select(int index) {

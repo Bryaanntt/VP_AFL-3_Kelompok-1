@@ -3,8 +3,8 @@ import '../../../data/repositories/pets & time/game_clock_repository.dart';
 import '../../../data/repositories/pets & time/pet_repository.dart';
 import '../../models/achievement & expedition/destination.dart';
 import '../../models/achievement & expedition/expedition.dart';
-import '../../models/pet_stage.dart';
-import '../../models/pet_status.dart';
+import '../../models/pets & time/pet_stage.dart';
+import '../../models/pets & time/pet_status.dart';
 import '../../results/action_result.dart';
 import '../../rules/messages.dart';
 

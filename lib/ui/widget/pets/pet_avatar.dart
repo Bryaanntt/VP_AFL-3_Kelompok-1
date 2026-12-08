@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../domain/models/pet_stage.dart';
-import '../../../domain/models/pet_status.dart';
+import '../../../domain/models/pets & time/pet_stage.dart';
+import '../../../domain/models/pets & time/pet_status.dart';
 
 /// The 2D picture of a pet, drawn in code. It only draws what it is given
 /// and knows no ViewModel, repository or service (NFR-ARS-02):

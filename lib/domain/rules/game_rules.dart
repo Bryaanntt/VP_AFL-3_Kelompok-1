@@ -1,9 +1,4 @@
-/// Every game rule number lives here and nowhere else (NFR-ARS-10), so
-/// changing one rule means changing one line.
-///
-/// Each module keeps its own numbers in its own section: Module A (Pets and
-/// time), Module B (Shop and wallet), Module C (Expeditions and
-/// achievements).
+/// Every game rule number lives here and nowhere else (NFR-ARS-10), so changing one rule means changing one line.
 class GameRules {
   const GameRules._();
 
@@ -34,8 +29,7 @@ class GameRules {
   static const int hoursPerDay = 24;
   static const int sleepHours = 3;
 
-  // Hourly stat changes (FR-WKT-03). Magnitudes are positive, the use-case
-  // decides the direction.
+  // Hourly stat changes (FR-WKT-03). 
   // At home. TW-01 (Greedy cat): Hunger +12 per hour, the SRS base value is 10.
   static const int homeHungerGain = 12;
   static const int homeHappinessLoss = 5;
@@ -46,13 +40,11 @@ class GameRules {
   // On expedition (only Hunger changes)
   static const int expeditionHungerGain = 5;
 
-  // TW-12 (Bored): a pet that has not played for [boredAfterHours] hours
-  // loses [boredHappinessLoss] extra Happiness every hour.
+  // TW-12 (Bored): a pet that has not played for [boredAfterHours] hours loses [boredHappinessLoss] extra Happiness every hour.
   static const int boredAfterHours = 12;
   static const int boredHappinessLoss = 10;
 
-  // Daily allowance (FR-WKT-04), paid when the clock reaches a multiple of
-  // [hoursPerDay].
+  // Daily allowance (FR-WKT-04), paid when the clock reaches a multiple of [hoursPerDay].
   static const int allowanceCoins = 20;
 
   // Care points gained per successful Play or Feed
@@ -96,8 +88,7 @@ class GameRules {
     vitaminItemId,
   };
 
-  // Display names for the Feed choices. The shop catalog is only loaded when
-  // the Shop tab opens, so the Pets tab cannot depend on it.
+  // Display names for the Feed choices. 
   static const Map<String, String> itemNames = {
     biskuitItemId: 'Biskuit',
     ikanItemId: 'Ikan Bakar',

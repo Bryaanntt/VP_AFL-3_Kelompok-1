@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../domain/models/pet_status.dart';
+import '../../../domain/models/pets & time/pet_status.dart';
 import '../../../domain/rules/game_rules.dart';
 import '../../../domain/rules/messages.dart';
 import '../../viewmodel/pets & time/pet_view_model.dart';
