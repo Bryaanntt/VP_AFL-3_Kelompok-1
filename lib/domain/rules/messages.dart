@@ -1,4 +1,6 @@
 import 'game_rules.dart';
+/// Every user-facing Indonesian string of the SRS, written exactly as quoted
+/// there and defined once. Rejection messages are shown in SnackBars; the
 /// transaction descriptions are stored in the wallet history.
 class Messages {
   const Messages._();
@@ -50,6 +52,7 @@ class Messages {
   static const String notEnoughEnergy = 'Energi kurang';
   static const String claimFailed = 'Gagal mengambil hadiah, coba lagi';
   static const String rewardBagFull = 'Hadiah (tas penuh)';
+  static const String unexpectedError = 'Terjadi kesalahan, coba lagi';
   static String expeditionReward(String destinationName) =>
       'Hadiah ekspedisi $destinationName';
   static String achievementReward(String achievementName) =>

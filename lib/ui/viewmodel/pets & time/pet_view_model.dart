@@ -159,12 +159,16 @@ class PetViewModel extends ChangeNotifier {
 
   /// Shared guard for every action: ignores a second tap while busy
   /// (NFR-UX-01) and always releases the busy flag.
-    Future<void> _run(Future<void> Function() action) async {
+  Future<void> _run(Future<void> Function() action) async {
     if (_isBusy) return;
     _isBusy = true;
     notifyListeners();
     try {
       await action();
+    } catch (error, stackTrace) {
+      debugPrint('PetViewModel action failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      _snackBarMessage = Messages.unexpectedError;
     } finally {
       _isBusy = false;
       notifyListeners();
