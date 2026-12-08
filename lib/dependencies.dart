@@ -15,7 +15,9 @@ import 'data/repositories/shop & wallet/wallet_repository_local.dart';
 import 'data/services/expedition/expedition_service.dart';
 import 'data/services/shop/shop_service.dart';
 import 'data/services/storage_service.dart';
-import 'domain/usecases/expeditions/achievement_tracker.dart';
+import 'domain/usecases/expedition/achievement_tracker.dart';
+import 'domain/usecases/expedition/claim_reward_use_case.dart';
+import 'domain/usecases/expedition/start_expedition_use_case.dart';
 import 'domain/usecases/pets/adopt_pet_use_case.dart';
 import 'domain/usecases/pets/advance_time_use_case.dart';
 import 'domain/usecases/pets/feed_pet_use_case.dart';
@@ -23,6 +25,8 @@ import 'domain/usecases/pets/play_pet_use_case.dart';
 import 'domain/usecases/pets/sleep_pet_use_case.dart';
 import 'domain/usecases/shop/buy_item_use_case.dart';
 import 'domain/usecases/shop/sell_item_use_case.dart';
+import 'ui/viewmodel/achievement & expedition/achievement_view_model.dart';
+import 'ui/viewmodel/achievement & expedition/expedition_view_model.dart';
 import 'ui/viewmodel/pets & time/pet_view_model.dart';
 import 'ui/viewmodel/shared/status_bar_view_model.dart';
 import 'ui/viewmodel/shop & wallet/shop_view_model.dart';
@@ -44,6 +48,8 @@ class Dependencies {
     required this.expeditionRepository,
     required this.achievementRepository,
     required this.achievementTracker,
+    required this.expeditionViewModel,
+    required this.achievementViewModel,
     required this.petViewModel,
     required this.statusBarViewModel,
   });
@@ -60,6 +66,8 @@ class Dependencies {
   final ExpeditionRepository expeditionRepository;
   final AchievementRepository achievementRepository;
   final AchievementTracker achievementTracker;
+  final ExpeditionViewModel expeditionViewModel;
+  final AchievementViewModel achievementViewModel;
   final PetViewModel petViewModel;
   final StatusBarViewModel statusBarViewModel;
 }
@@ -119,14 +127,36 @@ Future<Dependencies> buildDependencies() async {
   );
 
   // Module C. start() listens to wallet and pets, so it runs after load().
-  // TODO(Module C): StartExpeditionUseCase, ClaimRewardUseCase,
-  // ExpeditionViewModel and AchievementViewModel are not assembled yet.
   final achievementTracker = AchievementTracker(
     achievements: achievementRepository,
     wallet: walletRepository,
     pets: petRepository,
     clock: gameClockRepository,
   )..start();
+  final startExpedition = StartExpeditionUseCase(
+    pets: petRepository,
+    expeditions: expeditionRepository,
+    clock: gameClockRepository,
+  );
+  final claimReward = ClaimRewardUseCase(
+    expeditions: expeditionRepository,
+    wallet: walletRepository,
+    inventory: inventoryRepository,
+    achievements: achievementRepository,
+    tracker: achievementTracker,
+    clock: gameClockRepository,
+  );
+  final expeditionViewModel = ExpeditionViewModel(
+    expeditions: expeditionRepository,
+    pets: petRepository,
+    clock: gameClockRepository,
+    startExpedition: startExpedition,
+    claimReward: claimReward,
+  );
+  final achievementViewModel = AchievementViewModel(
+    achievements: achievementRepository,
+    tracker: achievementTracker,
+  );
 
   // Module A: use-cases and ViewModel.
   final advanceTime = AdvanceTimeUseCase(
@@ -187,6 +217,8 @@ Future<Dependencies> buildDependencies() async {
     expeditionRepository: expeditionRepository,
     achievementRepository: achievementRepository,
     achievementTracker: achievementTracker,
+    expeditionViewModel: expeditionViewModel,
+    achievementViewModel: achievementViewModel,
     petViewModel: petViewModel,
     statusBarViewModel: statusBarViewModel,
   );
