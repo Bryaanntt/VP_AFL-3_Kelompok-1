@@ -1,5 +1,5 @@
 import 'package:afl_03/data/repositories/shop%20&%20wallet/inventory_repository.dart';
-import 'package:afl_03/domain/models/inventory_entry.dart';
+import 'package:afl_03/domain/models/shop%20&%20wallet/inventory_entry.dart';
 import 'package:flutter/foundation.dart';
 
 class FakeInventoryRepository extends ChangeNotifier

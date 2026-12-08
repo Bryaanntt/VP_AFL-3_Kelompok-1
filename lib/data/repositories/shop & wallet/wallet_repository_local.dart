@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import '../../../domain/models/wallet_transaction.dart';
+import '../../../domain/models/shop & wallet/wallet_transaction.dart';
 import '../../../domain/results/action_result.dart';
 import '../../../domain/rules/game_rules.dart';
 import '../../../domain/rules/messages.dart';

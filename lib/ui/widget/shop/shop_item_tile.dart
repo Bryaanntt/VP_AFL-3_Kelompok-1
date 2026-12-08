@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../domain/models/item.dart';
+import '../../../domain/models/shop & wallet/item.dart';
 import '../../../domain/rules/game_rules.dart';
 import '../../viewmodel/shop & wallet/shop_view_model.dart';
 

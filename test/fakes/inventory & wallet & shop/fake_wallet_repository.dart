@@ -1,5 +1,5 @@
 import 'package:afl_03/data/repositories/shop%20&%20wallet/wallet_repository.dart';
-import 'package:afl_03/domain/models/wallet_transaction.dart';
+import 'package:afl_03/domain/models/shop%20&%20wallet/wallet_transaction.dart';
 import 'package:afl_03/domain/results/action_result.dart';
 import 'package:afl_03/domain/rules/game_rules.dart';
 import 'package:afl_03/domain/rules/messages.dart';

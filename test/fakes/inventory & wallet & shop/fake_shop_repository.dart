@@ -1,5 +1,5 @@
 import 'package:afl_03/data/repositories/shop%20&%20wallet/shop_repository.dart';
-import 'package:afl_03/domain/models/item.dart';
+import 'package:afl_03/domain/models/shop%20&%20wallet/item.dart';
 
 class FakeShopRepository implements ShopRepository {
   FakeShopRepository({
