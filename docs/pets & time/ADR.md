@@ -1,4 +1,4 @@
-## ADR-1: Aturan group twist (TW-01 Greedy cat & TW-12 Bored) diletakkan di `GameRules` dan `AdvanceTimeUseCase`
+## ADR-3: Aturan group twist (TW-01 Greedy cat & TW-12 Bored) diletakkan di `GameRules` dan `AdvanceTimeUseCase`
 Author: Elvina Angelina
 
 **Context:** Group twist kelompok kami mengubah dua aturan permainan pada Modul A. Pertama, TW-01 (Greedy cat) menaikkan penambahan *Hunger* per jam saat hewan di rumah dari 10 menjadi 12. Kedua, TW-12 (Bored) membuat hewan yang tidak diajak bermain selama 12 jam kehilangan 10 *Happiness* tambahan setiap jam, sehingga sistem perlu mencatat jam terakhir hewan bermain. Keputusan ini terkait dengan aturan perubahan status per jam (`FR-WKT-03`) dan kewajiban menyimpan seluruh angka aturan di satu tempat (`NFR-ARS-10`).
@@ -13,7 +13,7 @@ Author: Elvina Angelina
 
 ---
 
-## ADR-2: State *app bar* diletakkan pada *ViewModel* bersama (`StatusBarViewModel` di `ui/viewmodel/shared`)
+## ADR-4: State *app bar* diletakkan pada *ViewModel* bersama (`StatusBarViewModel` di `ui/viewmodel/shared`)
 Author: Elvina Angelina
 
 **Context:** Setiap layar utama di aplikasi menampilkan *app bar* yang sama berisi informasi jumlah koin dan jam permainan saat ini (`SRS 3.1`). Data jam dimiliki oleh Modul A (`GameClockRepository`), sedangkan data koin dimiliki oleh Modul B (`WalletRepository`). Karena *app bar* tampil di semua tab dan bukan bagian dari satu layar tertentu, nilai jam dan koin wajib selalu identik di seluruh layar (`NFR-ARS-07`, `TC-24`).
