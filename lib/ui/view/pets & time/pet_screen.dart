@@ -187,8 +187,8 @@ class _PetScreenState extends State<PetScreen> {
                         ),
                         Chip(
                           label: Text(pet.status.label),
-                          backgroundColor:
-                              _statusColor(pet.status).withValues(alpha: 0.2),
+                          backgroundColor: _statusColor(pet.status)
+                              .withValues(alpha: 0.2),
                         ),
                       ],
                     ),
@@ -262,11 +262,11 @@ class _PetScreenState extends State<PetScreen> {
   }
 
   Color _statusColor(PetStatus status) => switch (status) {
-        PetStatus.sakit => Colors.red,
-        PetStatus.lapar => Colors.orange,
-        PetStatus.lelah => Colors.blueGrey,
-        PetStatus.sehat => Colors.green,
-      };
+    PetStatus.sakit => Colors.red,
+    PetStatus.lapar => Colors.orange,
+    PetStatus.lelah => Colors.blueGrey,
+    PetStatus.sehat => Colors.green,
+  };
 }
 
 /// Full-screen name input: first pet (UI-01) and free adoption (FR-PET-08).

@@ -12,8 +12,8 @@ class AchievementViewModel extends ChangeNotifier {
   AchievementViewModel({
     required AchievementRepository achievements,
     required AchievementTracker tracker,
-  })  : _achievements = achievements,
-        _tracker = tracker {
+  }) : _achievements = achievements,
+       _tracker = tracker {
     _achievements.addListener(_onRepositoryChanged);
     _unlockedSubscription = _tracker.unlocked.listen(_onAchievementUnlocked);
   }
@@ -56,4 +56,3 @@ class AchievementViewModel extends ChangeNotifier {
     super.dispose();
   }
 }
-

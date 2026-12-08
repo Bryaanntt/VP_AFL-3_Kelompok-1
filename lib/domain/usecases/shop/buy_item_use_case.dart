@@ -14,10 +14,10 @@ class BuyItemUseCase {
     required InventoryRepository inventoryRepository,
     required WalletRepository walletRepository,
     required GameClockRepository gameClockRepository,
-  })  : _shop = shopRepository,
-        _inventory = inventoryRepository,
-        _wallet = walletRepository,
-        _clock = gameClockRepository;
+  }) : _shop = shopRepository,
+       _inventory = inventoryRepository,
+       _wallet = walletRepository,
+       _clock = gameClockRepository;
 
   final ShopRepository _shop;
   final InventoryRepository _inventory;

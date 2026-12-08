@@ -7,10 +7,7 @@ import 'advance_time_use_case.dart';
 
 /// (FR-PET-09).
 class SleepPetResult {
-  const SleepPetResult({
-    required this.action,
-    this.runawayPetNames = const [],
-  });
+  const SleepPetResult({required this.action, this.runawayPetNames = const []});
 
   final ActionResult action;
   final List<String> runawayPetNames;
@@ -18,12 +15,12 @@ class SleepPetResult {
 
 /// Sleep (FR-PET-04)
 class SleepPetUseCase {
-    SleepPetUseCase({
+  SleepPetUseCase({
     required PetRepository petRepository,
     required ExpeditionRepository expeditionRepository,
     required this._advanceTime,
-  })  : _pets = petRepository,
-        _expeditions = expeditionRepository;
+  }) : _pets = petRepository,
+       _expeditions = expeditionRepository;
 
   final PetRepository _pets;
   final ExpeditionRepository _expeditions;
@@ -38,11 +35,9 @@ class SleepPetUseCase {
         action: ActionResult.rejected(Messages.onExpedition),
       );
     }
-    
+
     if (pet.energy >= GameRules.sleepRejectEnergyMin) {
-      return SleepPetResult(
-        action: ActionResult.rejected(Messages.notSleepy),
-      );
+      return SleepPetResult(action: ActionResult.rejected(Messages.notSleepy));
     }
 
     final runawayNames = <String>[];

@@ -18,12 +18,12 @@ class ClaimRewardUseCase {
     required AchievementRepository achievements,
     required AchievementTracker tracker,
     required GameClockRepository clock,
-  })  : _expeditions = expeditions,
-        _wallet = wallet,
-        _inventory = inventory,
-        _achievements = achievements,
-        _tracker = tracker,
-        _clock = clock;
+  }) : _expeditions = expeditions,
+       _wallet = wallet,
+       _inventory = inventory,
+       _achievements = achievements,
+       _tracker = tracker,
+       _clock = clock;
 
   final ExpeditionRepository _expeditions;
   final WalletRepository _wallet;

@@ -13,7 +13,7 @@ class AchievementRepositoryImpl extends AchievementRepository {
   int _claimedExpeditionCount = 0;
 
   AchievementRepositoryImpl({required StorageService storage})
-      : _storage = storage {
+    : _storage = storage {
     _loadFromStorage();
   }
 
@@ -107,7 +107,8 @@ class AchievementRepositoryImpl extends AchievementRepository {
     // Only the unlock status is trusted from storage. Name, description and
     // reward always come from code, so changing GameRules takes effect.
     final savedById = {
-      for (final json in saved) json['id'] as String: Achievement.fromJson(json),
+      for (final json in saved)
+        json['id'] as String: Achievement.fromJson(json),
     };
 
     _achievements = _defaultAchievements().map((def) {

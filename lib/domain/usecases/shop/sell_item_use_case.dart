@@ -12,9 +12,9 @@ class SellItemUseCase {
     required InventoryRepository inventoryRepository,
     required WalletRepository walletRepository,
     required GameClockRepository gameClockRepository,
-  })  : _inventory = inventoryRepository,
-        _wallet = walletRepository,
-        _clock = gameClockRepository;
+  }) : _inventory = inventoryRepository,
+       _wallet = walletRepository,
+       _clock = gameClockRepository;
 
   final InventoryRepository _inventory;
   final WalletRepository _wallet;

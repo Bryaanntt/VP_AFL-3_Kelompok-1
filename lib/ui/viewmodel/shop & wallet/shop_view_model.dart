@@ -30,10 +30,10 @@ class ShopViewModel extends ChangeNotifier {
     required InventoryRepository inventoryRepository,
     required BuyItemUseCase buyItem,
     required SellItemUseCase sellItem,
-  })  : _shop = shopRepository,
-        _inventory = inventoryRepository,
-        _buyItem = buyItem,
-        _sellItem = sellItem {
+  }) : _shop = shopRepository,
+       _inventory = inventoryRepository,
+       _buyItem = buyItem,
+       _sellItem = sellItem {
     _inventory.addListener(notifyListeners);
   }
 
@@ -75,8 +75,7 @@ class ShopViewModel extends ChangeNotifier {
   int quantityFor(Item item) => _quantities[item.id] ?? 1;
 
   void setQuantity(Item item, int value) {
-    _quantities[item.id] =
-        value.clamp(1, GameRules.maxBuyQuantity).toInt();
+    _quantities[item.id] = value.clamp(1, GameRules.maxBuyQuantity).toInt();
     notifyListeners();
   }
 

@@ -43,20 +43,22 @@ class AdoptPetUseCase {
       }
     }
 
-  int freeAppearance(List<Pet> current) {
-    final used = current.map((p) => p.appearance).toSet();
-    for (var i = 0; i < GameRules.petAppearanceCount; i++) {
-      if (!used.contains(i)) return i;
+    int freeAppearance(List<Pet> current) {
+      final used = current.map((p) => p.appearance).toSet();
+      for (var i = 0; i < GameRules.petAppearanceCount; i++) {
+        if (!used.contains(i)) return i;
+      }
+      return current.length % GameRules.petAppearanceCount;
     }
-    return current.length % GameRules.petAppearanceCount;
-  }
-  
+
     final name = rawName.trim();
     if (name.length < GameRules.petNameMinLength ||
         name.length > GameRules.petNameMaxLength) {
       return ActionResult.rejected(Messages.petNameLength);
     }
-    final taken = current.any((p) => p.name.toLowerCase() == name.toLowerCase());
+    final taken = current.any(
+      (p) => p.name.toLowerCase() == name.toLowerCase(),
+    );
     if (taken) {
       return ActionResult.rejected(Messages.petNameTaken);
     }
@@ -72,7 +74,7 @@ class AdoptPetUseCase {
       if (!paid.isSuccess) return paid;
     }
 
-      await _pets.addPet(
+    await _pets.addPet(
       Pet.newborn(
         id: _newId(),
         name: name,

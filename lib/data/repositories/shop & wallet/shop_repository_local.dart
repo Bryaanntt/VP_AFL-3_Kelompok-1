@@ -11,13 +11,15 @@ class ShopRepositoryImpl implements ShopRepository {
     final raw = await _service.fetchCatalog();
     // Map mentah -> model domain (SRS 3.2).
     return raw
-        .map((m) => Item(
-              id: m['id'] as String,
-              name: m['name'] as String,
-              price: m['price'] as int,
-              type: m['type'] as String,
-              hunger: m['hunger'] as int?,
-            ))
+        .map(
+          (m) => Item(
+            id: m['id'] as String,
+            name: m['name'] as String,
+            price: m['price'] as int,
+            type: m['type'] as String,
+            hunger: m['hunger'] as int?,
+          ),
+        )
         .toList();
   }
 

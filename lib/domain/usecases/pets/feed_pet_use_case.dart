@@ -17,11 +17,11 @@ class FeedPetUseCase {
     required InventoryRepository inventoryRepository,
     required GameClockRepository gameClockRepository,
     required AchievementTracker achievementTracker,
-  })  : _pets = petRepository,
-        _expeditions = expeditionRepository,
-        _inventory = inventoryRepository,
-        _clock = gameClockRepository,
-        _tracker = achievementTracker;
+  }) : _pets = petRepository,
+       _expeditions = expeditionRepository,
+       _inventory = inventoryRepository,
+       _clock = gameClockRepository,
+       _tracker = achievementTracker;
 
   final PetRepository _pets;
   final ExpeditionRepository _expeditions;
@@ -62,8 +62,7 @@ class FeedPetUseCase {
         pet.hunger < GameRules.minHungerToEat) {
       return ActionResult.rejected(Messages.stillFull);
     }
-    if (itemId == GameRules.vitaminItemId &&
-        pet.lastVitaminDay == _clock.day) {
+    if (itemId == GameRules.vitaminItemId && pet.lastVitaminDay == _clock.day) {
       return ActionResult.rejected(Messages.vitaminAlreadyTaken);
     }
 
@@ -86,23 +85,23 @@ class FeedPetUseCase {
     final cp = pet.carePoints + GameRules.carePointsPerAction;
     return switch (itemId) {
       GameRules.biskuitItemId => pet.copyWith(
-          hunger: pet.hunger - GameRules.biskuitHungerReduction,
-          carePoints: cp,
-        ),
+        hunger: pet.hunger - GameRules.biskuitHungerReduction,
+        carePoints: cp,
+      ),
       GameRules.ikanItemId => pet.copyWith(
-          hunger: pet.hunger - GameRules.ikanBakarHungerReduction,
-          carePoints: cp,
-        ),
+        hunger: pet.hunger - GameRules.ikanBakarHungerReduction,
+        carePoints: cp,
+      ),
       GameRules.obatItemId => pet.copyWith(
-          hunger: pet.hunger - GameRules.obatHungerReduction,
-          happiness: pet.happiness + GameRules.obatHappinessGain,
-          carePoints: cp,
-        ),
+        hunger: pet.hunger - GameRules.obatHungerReduction,
+        happiness: pet.happiness + GameRules.obatHappinessGain,
+        carePoints: cp,
+      ),
       GameRules.vitaminItemId => pet.copyWith(
-          energy: pet.energy + GameRules.vitaminEnergyGain,
-          carePoints: cp,
-          lastVitaminDay: _clock.day,
-        ),
+        energy: pet.energy + GameRules.vitaminEnergyGain,
+        carePoints: cp,
+        lastVitaminDay: _clock.day,
+      ),
       _ => throw ArgumentError.value(itemId, 'itemId'),
     };
   }

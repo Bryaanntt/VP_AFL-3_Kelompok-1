@@ -23,10 +23,12 @@ class InventoryRepositoryImpl extends InventoryRepository {
     if (raw == null) return;
     final list = jsonDecode(raw) as List;
     _entries = list
-        .map((e) => InventoryEntry(
-              itemId: e['itemId'] as String,
-              quantity: e['quantity'] as int,
-            ))
+        .map(
+          (e) => InventoryEntry(
+            itemId: e['itemId'] as String,
+            quantity: e['quantity'] as int,
+          ),
+        )
         .toList();
     notifyListeners();
   }
@@ -49,8 +51,9 @@ class InventoryRepositoryImpl extends InventoryRepository {
   Future<void> add(String itemId, int quantity) async {
     final i = _entries.indexWhere((e) => e.itemId == itemId);
     if (i >= 0) {
-      _entries[i] =
-          _entries[i].copyWith(quantity: _entries[i].quantity + quantity);
+      _entries[i] = _entries[i].copyWith(
+        quantity: _entries[i].quantity + quantity,
+      );
     } else {
       _entries.add(InventoryEntry(itemId: itemId, quantity: quantity));
     }
@@ -74,9 +77,11 @@ class InventoryRepositoryImpl extends InventoryRepository {
   }
 
   Future<void> _save() => _storage.setString(
-        _key,
-        jsonEncode(_entries
-            .map((e) => {'itemId': e.itemId, 'quantity': e.quantity})
-            .toList()),
-      );
+    _key,
+    jsonEncode(
+      _entries
+          .map((e) => {'itemId': e.itemId, 'quantity': e.quantity})
+          .toList(),
+    ),
+  );
 }

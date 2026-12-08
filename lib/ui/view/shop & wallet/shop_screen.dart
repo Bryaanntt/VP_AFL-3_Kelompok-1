@@ -49,7 +49,9 @@ class _ShopScreenState extends State<ShopScreen> {
                 Text(vm.catalogError!, textAlign: TextAlign.center),
                 const SizedBox(height: 12),
                 FilledButton(
-                    onPressed: vm.loadCatalog, child: const Text('Coba lagi')),
+                  onPressed: vm.loadCatalog,
+                  child: const Text('Coba lagi'),
+                ),
               ],
             ),
           );
@@ -61,13 +63,18 @@ class _ShopScreenState extends State<ShopScreen> {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  Text('Katalog', style: Theme.of(context).textTheme.titleLarge),
+                  Text(
+                    'Katalog',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                   const SizedBox(height: 8),
                   for (final item in vm.catalog)
                     ShopItemTile(item: item, viewModel: vm),
                   const SizedBox(height: 16),
-                  Text('Tas ${vm.capacityLabel}',
-                      style: Theme.of(context).textTheme.titleLarge),
+                  Text(
+                    'Tas ${vm.capacityLabel}',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                   const SizedBox(height: 8),
                   if (vm.inventoryLines.isEmpty) const Text('Tas kosong'),
                   for (final line in vm.inventoryLines)

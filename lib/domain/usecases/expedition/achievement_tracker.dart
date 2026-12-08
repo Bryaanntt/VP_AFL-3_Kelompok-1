@@ -13,7 +13,6 @@ import '../../rules/messages.dart';
 
 /// Unlocks achievements and pays their reward (FR-PCP-01 to FR-PCP-03).
 
-
 /// Event path: Sahabat Pertama and Dokter Hewan are things that happened,
 /// reported by Module A through [onFeedSucceeded] and [onMedicineGiven].
 
@@ -25,10 +24,10 @@ class AchievementTracker {
     required WalletRepository wallet,
     required PetRepository pets,
     required GameClockRepository clock,
-  })  : _achievements = achievements,
-        _wallet = wallet,
-        _pets = pets,
-        _clock = clock;
+  }) : _achievements = achievements,
+       _wallet = wallet,
+       _pets = pets,
+       _clock = clock;
 
   final AchievementRepository _achievements;
   final WalletRepository _wallet;
@@ -69,8 +68,7 @@ class AchievementTracker {
     if (_pets.pets.any((pet) => pet.stage == PetStage.dewasa)) {
       await _unlock(AchievementIds.grownUp);
     }
-    if (_achievements.claimedExpeditionCount >=
-        GameRules.explorerClaimTarget) {
+    if (_achievements.claimedExpeditionCount >= GameRules.explorerClaimTarget) {
       await _unlock(AchievementIds.explorer);
     }
   }
@@ -97,8 +95,9 @@ class AchievementTracker {
     final isNew = await _achievements.unlock(id, hour);
     if (!isNew) return;
 
-    final achievement =
-        _achievements.achievements.firstWhere((a) => a.id == id);
+    final achievement = _achievements.achievements.firstWhere(
+      (a) => a.id == id,
+    );
 
     await _wallet.record(
       hour: hour,

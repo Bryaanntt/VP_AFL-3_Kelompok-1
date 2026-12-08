@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../../../domain/models/achievement & expedition/destination.dart';
 import '../../../domain/models/achievement & expedition/expedition.dart';
 import '../../../domain/models/achievement & expedition/pending_reward.dart';

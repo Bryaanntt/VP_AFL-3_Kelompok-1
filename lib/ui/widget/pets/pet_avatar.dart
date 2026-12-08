@@ -23,10 +23,10 @@ class PetAvatar extends StatelessWidget {
   final PetStage stage;
 
   double get _size => switch (stage) {
-        PetStage.bayi => 140,
-        PetStage.remaja => 180,
-        PetStage.dewasa => 220,
-      };
+    PetStage.bayi => 140,
+    PetStage.remaja => 180,
+    PetStage.dewasa => 220,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -80,20 +80,46 @@ class _PetPainter extends CustomPainter {
     // Ears first, so the body covers their bottom part.
     switch (look) {
       case 0: // rabbit
-        _oval(canvas, Offset(w * 0.36, h * 0.2), w * 0.14, h * 0.36, -0.15,
-            fill, line);
-        _oval(canvas, Offset(w * 0.64, h * 0.2), w * 0.14, h * 0.36, 0.15,
-            fill, line);
+        _oval(
+          canvas,
+          Offset(w * 0.36, h * 0.2),
+          w * 0.14,
+          h * 0.36,
+          -0.15,
+          fill,
+          line,
+        );
+        _oval(
+          canvas,
+          Offset(w * 0.64, h * 0.2),
+          w * 0.14,
+          h * 0.36,
+          0.15,
+          fill,
+          line,
+        );
       case 1: // bear
         for (final x in [0.25, 0.75]) {
           canvas.drawCircle(Offset(w * x, h * 0.3), w * 0.09, fill);
           canvas.drawCircle(Offset(w * x, h * 0.3), w * 0.09, line);
         }
       default: // cat
-        _triangle(canvas, Offset(w * 0.18, h * 0.42), Offset(w * 0.26, h * 0.1),
-            Offset(w * 0.44, h * 0.34), fill, line);
-        _triangle(canvas, Offset(w * 0.82, h * 0.42), Offset(w * 0.74, h * 0.1),
-            Offset(w * 0.56, h * 0.34), fill, line);
+        _triangle(
+          canvas,
+          Offset(w * 0.18, h * 0.42),
+          Offset(w * 0.26, h * 0.1),
+          Offset(w * 0.44, h * 0.34),
+          fill,
+          line,
+        );
+        _triangle(
+          canvas,
+          Offset(w * 0.82, h * 0.42),
+          Offset(w * 0.74, h * 0.1),
+          Offset(w * 0.56, h * 0.34),
+          fill,
+          line,
+        );
     }
 
     // Body.
@@ -137,12 +163,21 @@ class _PetPainter extends CustomPainter {
         canvas.drawCircle(p, r, ink);
       case PetStatus.lelah: // half closed
         canvas.drawLine(
-            Offset(p.dx - r * 1.3, p.dy), Offset(p.dx + r * 1.3, p.dy), line);
+          Offset(p.dx - r * 1.3, p.dy),
+          Offset(p.dx + r * 1.3, p.dy),
+          line,
+        );
       case PetStatus.sakit: // a small cross
         canvas.drawLine(
-            Offset(p.dx - r, p.dy - r), Offset(p.dx + r, p.dy + r), line);
+          Offset(p.dx - r, p.dy - r),
+          Offset(p.dx + r, p.dy + r),
+          line,
+        );
         canvas.drawLine(
-            Offset(p.dx + r, p.dy - r), Offset(p.dx - r, p.dy + r), line);
+          Offset(p.dx + r, p.dy - r),
+          Offset(p.dx - r, p.dy + r),
+          line,
+        );
     }
   }
 
@@ -174,7 +209,10 @@ class _PetPainter extends CustomPainter {
         );
       case PetStatus.lelah: // flat mouth
         canvas.drawLine(
-            Offset(m.dx - w * 0.04, m.dy), Offset(m.dx + w * 0.04, m.dy), line);
+          Offset(m.dx - w * 0.04, m.dy),
+          Offset(m.dx + w * 0.04, m.dy),
+          line,
+        );
       case PetStatus.sakit: // frown
         canvas.drawArc(
           Rect.fromCenter(
@@ -190,19 +228,36 @@ class _PetPainter extends CustomPainter {
     }
   }
 
-  void _oval(Canvas canvas, Offset center, double width, double height,
-      double angle, Paint fill, Paint line) {
+  void _oval(
+    Canvas canvas,
+    Offset center,
+    double width,
+    double height,
+    double angle,
+    Paint fill,
+    Paint line,
+  ) {
     canvas.save();
     canvas.translate(center.dx, center.dy);
     canvas.rotate(angle);
-    final rect = Rect.fromCenter(center: Offset.zero, width: width, height: height);
+    final rect = Rect.fromCenter(
+      center: Offset.zero,
+      width: width,
+      height: height,
+    );
     canvas.drawOval(rect, fill);
     canvas.drawOval(rect, line);
     canvas.restore();
   }
 
-  void _triangle(Canvas canvas, Offset a, Offset b, Offset c, Paint fill,
-      Paint line) {
+  void _triangle(
+    Canvas canvas,
+    Offset a,
+    Offset b,
+    Offset c,
+    Paint fill,
+    Paint line,
+  ) {
     final path = Path()
       ..moveTo(a.dx, a.dy)
       ..lineTo(b.dx, b.dy)

@@ -49,16 +49,14 @@ class App extends StatelessWidget {
           AppTab(
             label: 'Ekspedisi',
             icon: Icons.explore,
-            builder: (_) => ExpeditionScreen(
-              viewModel: dependencies.expeditionViewModel,
-            ),
+            builder: (_) =>
+                ExpeditionScreen(viewModel: dependencies.expeditionViewModel),
           ),
           AppTab(
             label: 'Pencapaian',
             icon: Icons.emoji_events,
-            builder: (_) => AchievementScreen(
-              viewModel: dependencies.achievementViewModel,
-            ),
+            builder: (_) =>
+                AchievementScreen(viewModel: dependencies.achievementViewModel),
           ),
         ],
         walletPageBuilder: (_) => Scaffold(
