@@ -3,9 +3,9 @@ import 'data/repositories/achievement & expedition/achievement_repository_local.
 import 'data/repositories/achievement & expedition/expedition_repository.dart';
 import 'data/repositories/achievement & expedition/expedition_repository_local.dart';
 import 'data/repositories/pets & time/game_clock_repository.dart';
-import 'data/repositories/pets & time/game_clock_repository_impl.dart';
+import 'data/repositories/pets & time/game_clock_repository_local.dart';
 import 'data/repositories/pets & time/pet_repository.dart';
-import 'data/repositories/pets & time/pet_repository_impl.dart';
+import 'data/repositories/pets & time/pet_repository_local.dart';
 import 'data/repositories/shop & wallet/inventory_repository.dart';
 import 'data/repositories/shop & wallet/inventory_repository_local.dart';
 import 'data/repositories/shop & wallet/shop_repository.dart';
