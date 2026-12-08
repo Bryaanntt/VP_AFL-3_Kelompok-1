@@ -8,7 +8,7 @@ import '../../models/pets & time/pet_status.dart';
 import '../../results/action_result.dart';
 import '../../rules/game_rules.dart';
 import '../../rules/messages.dart';
-import '../expeditions/achievement_tracker.dart';
+import '../expedition/achievement_tracker.dart';
 
 /// Play (FR-PET-03)
 class PlayPetUseCase {

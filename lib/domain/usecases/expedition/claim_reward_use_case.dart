@@ -9,12 +9,7 @@ import '../../rules/messages.dart';
 import 'achievement_tracker.dart';
 
 /// Claims a pending expedition reward (FR-EKS-05, TC-19 to TC-21).
-///
-/// Errors are not caught here:
-/// - Exception from the server: the reward stays pending, the ViewModel
-///   shows [Messages.claimFailed].
-/// - StateError: double tap (already claimed or in progress), the
-///   ViewModel ignores it.
+
 class ClaimRewardUseCase {
   ClaimRewardUseCase({
     required ExpeditionRepository expeditions,

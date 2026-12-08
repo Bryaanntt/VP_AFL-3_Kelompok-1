@@ -6,7 +6,7 @@ import '../../models/pets & time/pet.dart';
 import '../../models/pets & time/pet_status.dart';
 import '../../rules/game_rules.dart';
 import '../../rules/messages.dart';
-import '../expeditions/achievement_tracker.dart';
+import '../expedition/achievement_tracker.dart';
 
 class AdvanceTimeResult {
   const AdvanceTimeResult({this.runawayPetNames = const []});

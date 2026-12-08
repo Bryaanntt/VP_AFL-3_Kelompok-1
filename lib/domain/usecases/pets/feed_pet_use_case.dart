@@ -7,7 +7,7 @@ import '../../models/pets & time/pet_status.dart';
 import '../../results/action_result.dart';
 import '../../rules/game_rules.dart';
 import '../../rules/messages.dart';
-import '../expeditions/achievement_tracker.dart';
+import '../expedition/achievement_tracker.dart';
 
 /// Feed (FR-PET-05, FR-PET-06)
 class FeedPetUseCase {

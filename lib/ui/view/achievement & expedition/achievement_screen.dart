@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../domain/models/achievement & expedition/achievement.dart';
-import '../../viewmodel/achivements & expeditions/achivements_view_model.dart';
+import '../../viewmodel/achievement & expedition/achievement_view_model.dart';
 
 /// Achievements screen (UI-06, FR-PCP-03).
 /// Knows only [AchievementViewModel] (NFR-ARS-02).

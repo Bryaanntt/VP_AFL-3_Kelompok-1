@@ -4,8 +4,8 @@ import '../../../domain/models/achievement & expedition/destination.dart';
 import '../../../domain/models/achievement & expedition/pending_reward.dart';
 import '../../../domain/models/pets & time/pet.dart';
 import '../../../domain/results/action_result.dart';
-import '../../viewmodel/achivements & expeditions/expeditions_view_model.dart';
-import '../../widget/achivements & expeditions/expedition_tile.dart';
+import '../../viewmodel/achievement & expedition/expedition_view_model.dart';
+import '../../widget/achievement & expedition/expedition_tile.dart';
 
 /// Expeditions screen (UI-05, FR-EKS-01..05).
 /// Knows only [ExpeditionViewModel] (NFR-ARS-02).

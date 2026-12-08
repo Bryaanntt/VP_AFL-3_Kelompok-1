@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../viewmodel/achivements & expeditions/achivements_view_model.dart';
+import '../../viewmodel/achievement & expedition/achievement_view_model.dart';
 
 /// Top banner shown on whichever screen is open when an achievement unlocks
 /// (UI-07, FR-PCP-03).

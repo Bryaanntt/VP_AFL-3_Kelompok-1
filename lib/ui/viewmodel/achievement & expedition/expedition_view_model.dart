@@ -9,8 +9,8 @@ import '../../../domain/models/achievement & expedition/pending_reward.dart';
 import '../../../domain/models/pets & time/pet.dart';
 import '../../../domain/results/action_result.dart';
 import '../../../domain/rules/messages.dart';
-import '../../../domain/usecases/expeditions/claim_reward_use_case.dart';
-import '../../../domain/usecases/expeditions/start_expedition_use_case.dart';
+import '../../../domain/usecases/expedition/claim_reward_use_case.dart';
+import '../../../domain/usecases/expedition/start_expedition_use_case.dart';
 
 /// State and actions for the Expeditions screen (UI-05, FR-EKS-01..05).
 class ExpeditionViewModel extends ChangeNotifier {
