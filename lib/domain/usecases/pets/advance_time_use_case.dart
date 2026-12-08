@@ -6,7 +6,7 @@ import '../../models/pet.dart';
 import '../../models/pet_status.dart';
 import '../../rules/game_rules.dart';
 import '../../rules/messages.dart';
-import '../expeditions/achievement_tracker.dart';
+import '../expedition/achievement_tracker.dart';
 
 /// What happened while the hour passed.
 class AdvanceTimeResult {

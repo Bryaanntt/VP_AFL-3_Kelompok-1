@@ -8,7 +8,7 @@ import '../../models/pet_status.dart';
 import '../../results/action_result.dart';
 import '../../rules/game_rules.dart';
 import '../../rules/messages.dart';
-import '../expeditions/achievement_tracker.dart';
+import '../expedition/achievement_tracker.dart';
 
 /// Play (FR-PET-03). Time does not advance. Needs the pet, the inventory
 /// (Bola), the wallet (coins) and the clock, so it is a use-case

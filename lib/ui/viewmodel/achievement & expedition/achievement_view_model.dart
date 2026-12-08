@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../data/repositories/achievement & expedition/achievement_repository.dart';
 import '../../../domain/models/achievement & expedition/achievement.dart';
-import '../../../domain/usecases/expeditions/achievement_tracker.dart';
+import '../../../domain/usecases/expedition/achievement_tracker.dart';
 
 /// State for the Achievements screen (UI-06) and global unlock banner (UI-07).
 class AchievementViewModel extends ChangeNotifier {
