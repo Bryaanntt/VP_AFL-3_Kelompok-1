@@ -1,11 +1,13 @@
 /// Every game rule number lives here and nowhere else (NFR-ARS-10), so
 /// changing one rule means changing one line.
 ///
-/// This version holds the rules of Module A (Pets & Time). Module B and C
-/// add their own numbers (prices, inventory capacity, expeditions,
-/// achievement rewards) to this same class.
+/// Each module keeps its own numbers in its own section: Module A (Pets and
+/// time), Module B (Shop and wallet), Module C (Expeditions and
+/// achievements).
 class GameRules {
   const GameRules._();
+
+  // Module A: Pets and time
 
   // Stat bounds (all pets)
   static const int statMin = 0;
@@ -77,7 +79,8 @@ class GameRules {
   static const int obatHappinessGain = 30;
   static const int vitaminEnergyGain = 40;
 
-    // Item ids (same ids as ShopService). Feed needs them to apply effects.
+  // Item ids (same ids as ShopService). Feed needs them to apply effects.
+  // biskuitItemId and bolaItemId are defined in Module B.
   static const String ikanItemId = 'ikan';
   static const String obatItemId = 'obat';
   static const String vitaminItemId = 'vitamin';
@@ -102,19 +105,19 @@ class GameRules {
     vitaminItemId: 'Vitamin',
     bolaItemId: 'Bola',
   };
-  
+
   // Adoption and naming (FR-PET-01, FR-PET-07, UI-01)
   static const int adoptCost = 150;
   static const int maxPets = 3;
   static const int petNameMinLength = 1;
   static const int petNameMaxLength = 12;
 
+  // Number of different looks a pet can have (see PetAvatar)
+  static const int petAppearanceCount = 3;
+
   // Running away (FR-PET-09)
   static const int runAwaySickHours = 24;
 
-  // Full bag on claim: the reward item becomes coins worth this percent
-  // of its price (FR-EKS-05)
-  static const int fullBagRewardPercent = 50;
   // Module B: Shop and wallet
   static const int startingCoins = 100;
   static const int startingBiskuit = 2;
@@ -134,17 +137,21 @@ class GameRules {
   };
 
   // Module C: Expeditions and achievements
+
+  // Full bag on claim: the reward item becomes coins worth this percent
+  // of its price (FR-EKS-05)
+  static const int fullBagRewardPercent = 50;
+
   // Coin reward for each achievement (SRS 3.5)
   static const int rewardFirstFriend = 10;
-  static const int rewardVet = 15; 
-  static const int rewardExplorer = 30; 
+  static const int rewardVet = 15;
+  static const int rewardExplorer = 30;
   static const int rewardBigFamily = 50;
-  static const int rewardGrownUp = 40; 
-  static const int rewardTycoon = 20; 
+  static const int rewardGrownUp = 40;
+  static const int rewardTycoon = 20;
 
   // Unlock conditions (used by AchievementTracker)
   static const int explorerClaimTarget = 3;
   static const int bigFamilyPetTarget = 3;
   static const int tycoonBalanceTarget = 300;
-  
 }
